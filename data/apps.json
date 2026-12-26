@@ -1,0 +1,69 @@
+{
+  "store": {
+    "name": "M APP BUILDER STORE",
+    "shortName": "M App Store",
+    "tagline": "Verified apps, tools & games built and curated by M Networks Global.",
+    "owner": "mustfaarish39-creator",
+    "repo": "mustfaarish39-creator/mbuilderappstore",
+    "publisher": "M Networks Global",
+    "storeUrl": "https://mustfaarish39-creator.github.io/mbuilderappstore/",
+    "updatedAt": "2026-12-26"
+  },
+  "categories": [
+    "All",
+    "Apps",
+    "Games",
+    "Tools",
+    "Productivity",
+    "AI & Media",
+    "Utilities",
+    "Web Apps"
+  ],
+  "apps": [
+    {
+      "id": "m-app-builder-store",
+      "name": "M APP BUILDER STORE",
+      "tagline": "Official app store client — install on your phone or desktop for fast access to new releases.",
+      "description": "M APP BUILDER STORE is the official distribution hub for apps, utilities, games, and web tools built by M Networks Global. Every listing is curated and published directly by the verified creator — zero third-party uploads, zero ads, and direct downloads hosted on GitHub Releases.\n\nInstall this storefront right onto your Android, iOS, Windows, or macOS home screen as a lightweight Progressive Web App (PWA) to browse new releases, copy direct share links, check version details and SHA-256 checksums, and download updates with one tap.",
+      "developer": "M Networks Global",
+      "category": "Web Apps",
+      "tags": ["Official", "Store", "PWA", "Free", "No Ads"],
+      "featured": true,
+      "featuredOrder": 1,
+      "icon": "assets/logo-512.png",
+      "banner": "assets/hero-banner.webp",
+      "screenshots": [
+        "assets/hero-banner.webp",
+        "assets/store-preview.webp"
+      ],
+      "version": "1.0.0",
+      "size": "Web App",
+      "releaseDate": "2026-12-26",
+      "whatsNew": "Initial public launch of M APP BUILDER STORE with Play Store–style discovery, live GitHub Releases download counts, instant search, dark mode, platform switcher, and shareable app links.",
+      "releaseTag": null,
+      "downloads": 0,
+      "features": [
+        "Direct, ad-free downloads powered by GitHub Releases",
+        "Only verified creator (mustfaarish39-creator) can publish updates",
+        "Live download counts synced automatically from GitHub API",
+        "Instant search, category filters, and light/dark themes",
+        "Installable as a lightweight home-screen Web App (PWA)"
+      ],
+      "requirements": "Any modern browser (Chrome, Edge, Safari, Firefox)",
+      "license": "Free",
+      "sourceUrl": "https://github.com/mustfaarish39-creator/mbuilderappstore",
+      "platforms": [
+        {
+          "type": "web",
+          "label": "Install Web App (PWA)",
+          "filename": "manifest.json",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/",
+          "size": "Lightweight",
+          "sha256": null,
+          "assetName": null,
+          "isStorePwa": true
+        }
+      ]
+    }
+  ]
+}

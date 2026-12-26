@@ -1,0 +1,25 @@
+{
+  "name": "M APP BUILDER STORE",
+  "short_name": "M App Store",
+  "description": "Official zero-cost app store by M Networks Global. Browse and download verified apps, tools, and web apps.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#01875f",
+  "icons": [
+    {
+      "src": "assets/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

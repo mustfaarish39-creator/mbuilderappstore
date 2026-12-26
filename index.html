@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M APP BUILDER STORE — Official App Store</title>
+  <meta
+    name="description"
+    content="Browse and download verified apps, games, utilities, and web apps built and curated by M Networks Global on M APP BUILDER STORE."
+  />
+  <meta name="theme-color" content="#01875f" />
+  <meta property="og:title" content="M APP BUILDER STORE" />
+  <meta
+    property="og:description"
+    content="Official zero-cost app store by M Networks Global. Free direct downloads, curated exclusively by the creator."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-banner.webp" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="store-header" id="store-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brand-home" aria-label="M APP BUILDER STORE Home">
+        <img
+          src="assets/logo-192.png"
+          alt="M APP BUILDER STORE logo"
+          class="brand-logo"
+          width="36"
+          height="36"
+        />
+        <span class="brand-text">
+          <span class="brand-name">M APP BUILDER</span>
+          <span class="brand-sub">STORE</span>
+        </span>
+      </a>
+
+      <!-- Desktop Play-style Navigation Tabs -->
+      <nav class="header-nav" aria-label="Store sections">
+        <button type="button" class="nav-tab active" data-tab="all" id="tab-all">For you</button>
+        <button type="button" class="nav-tab" data-tab="top" id="tab-top">Top apps</button>
+        <button type="button" class="nav-tab" data-tab="Games" id="tab-games">Games</button>
+        <button type="button" class="nav-tab" data-tab="Tools" id="tab-tools">Tools</button>
+        <button type="button" class="nav-tab" data-tab="Web Apps" id="tab-web">Web apps</button>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <div class="search-wrap" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"
+            />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search apps &amp; games"
+            aria-label="Search apps and games"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="search-clear"
+            class="search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle dark mode"
+          title="Toggle theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="info-btn"
+          class="icon-btn"
+          aria-label="About M APP BUILDER STORE"
+          title="About &amp; Safe Install Guide"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="store-main">
+    <!-- Category Chip Bar -->
+    <section class="chips-bar" aria-label="Filter by category">
+      <div class="container">
+        <div class="chips-scroll" id="category-chips"></div>
+      </div>
+    </section>
+
+    <!-- Featured Hero Banner -->
+    <section class="section hero-section" id="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <img
+            src="assets/hero-banner.webp"
+            alt=""
+            class="hero-bg"
+            aria-hidden="true"
+            loading="eager"
+          />
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <svg class="verified-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2 9.19 4.26 5.66 4.44 4.86 7.88 2.2 10.22 3.3 13.6 2.2 16.98l2.66 2.34.8 3.44 3.53.18L12 25.2l2.81-2.26 3.53-.18.8-3.44 2.66-2.34-1.1-3.38 1.1-3.38-2.66-2.34-.8-3.44-3.53-.18L12 2zm-1.1 14.3-3.2-3.2 1.4-1.4 1.8 1.8 4.6-4.6 1.4 1.4-6 6z" transform="scale(0.86) translate(2 0.2)" />
+              </svg>
+              <span>Official Store &bull; Verified Creator</span>
+            </div>
+            <h1 class="hero-title" id="hero-title">M APP BUILDER STORE</h1>
+            <p class="hero-desc" id="hero-desc">
+              Verified apps, tools, games, and web apps built by M Networks Global. Free direct downloads — zero ads, zero tracking, curated exclusively by the creator.
+            </p>
+            <div class="hero-meta" id="hero-meta">
+              <span class="meta-item"><strong id="stat-apps">1</strong> Live listing</span>
+              <span class="meta-dot" aria-hidden="true">&bull;</span>
+              <span class="meta-item"><strong id="stat-downloads">0</strong> Downloads</span>
+              <span class="meta-dot" aria-hidden="true">&bull;</span>
+              <span class="meta-item">100% Free</span>
+            </div>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" id="hero-primary-btn">
+                Browse apps
+              </button>
+              <button type="button" class="btn-tonal" id="hero-install-guide-btn">
+                How to install
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spotlight / Featured Section -->
+    <section class="section" id="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured</h2>
+            <p class="section-subtitle">Handpicked releases from M Networks Global</p>
+          </div>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Classic Play Store Top Free Ranked List -->
+    <section class="section" id="top-apps-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Top free</h2>
+            <p class="section-subtitle">Ranked by live GitHub Releases downloads</p>
+          </div>
+        </div>
+        <div class="top-list" id="top-apps-list"></div>
+      </div>
+    </section>
+
+    <!-- Full Catalog Grid -->
+    <section class="section" id="catalog-section">
+      <div class="container">
+        <div class="section-header catalog-header">
+          <div>
+            <h2 class="section-title" id="catalog-heading">All apps &amp; downloads</h2>
+            <p class="section-subtitle" id="catalog-count">Showing 1 app</p>
+          </div>
+          <label class="sort-wrap" for="sort-select">
+            <span class="sort-label">Sort</span>
+            <select id="sort-select" class="sort-select" aria-label="Sort apps">
+              <option value="featured">Featured</option>
+              <option value="downloads">Most downloaded</option>
+              <option value="updated">Recently updated</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="apps-grid" id="apps-grid"></div>
+
+        <!-- Empty Search / Filter State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" />
+            </svg>
+          </div>
+          <h3 class="empty-title">No matching apps found</h3>
+          <p class="empty-desc">Try another search term or clear your category filter.</p>
+          <button type="button" class="btn-tonal" id="clear-filters-btn">Show all apps</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Ready-for-Releases Banner (auto-hides once catalog has >1 app) -->
+    <section class="section" id="ready-shelf" hidden>
+      <div class="container">
+        <div class="ready-card">
+          <div class="ready-art-wrap">
+            <img
+              src="assets/store-preview.webp"
+              alt="Cross-platform apps preview"
+              class="ready-art"
+              loading="lazy"
+            />
+          </div>
+          <div class="ready-body">
+            <span class="ready-kicker">Store ready</span>
+            <h2 class="ready-title">More apps dropping soon</h2>
+            <p class="ready-desc">
+              Every app published by <strong>M Networks Global</strong> appears here automatically with direct Android APK, Windows, macOS, Linux, or Web App downloads.
+            </p>
+            <div class="ready-actions">
+              <a
+                href="https://github.com/mustfaarish39-creator/mbuilderappstore"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-tonal"
+              >
+                View on GitHub
+              </a>
+              <button type="button" class="btn-text" id="ready-info-btn">
+                How publishing works
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Store Footer -->
+  <footer class="store-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-192.png" alt="" width="28" height="28" class="footer-logo" />
+        <div>
+          <div class="footer-name">M APP BUILDER STORE</div>
+          <div class="footer-copy">
+            Curated by <strong>M Networks Global</strong> &bull; Zero-cost hosting on GitHub Pages &amp; Releases
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link" id="footer-about-btn">About</button>
+        <button type="button" class="footer-link" id="footer-install-btn">Install Guide</button>
+        <a
+          href="https://github.com/mustfaarish39-creator/mbuilderappstore"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://github.com/mustfaarish39-creator/mbuilderappstore/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          Releases
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar (Play Store style) -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="bottom-nav-item active" data-tab="all" id="bnav-home">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+      </svg>
+      <span>For you</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-tab="top" id="bnav-top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" />
+      </svg>
+      <span>Top</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-tab="Games" id="bnav-games">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
+      </svg>
+      <span>Games</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="bnav-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" />
+      </svg>
+      <span>Search</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="bnav-info">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" />
+      </svg>
+      <span>Info</span>
+    </button>
+  </nav>
+
+  <!-- Play Store App Detail Modal -->
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-app-name" hidden>
+    <div class="modal-sheet app-sheet">
+      <div class="modal-topbar">
+        <span class="modal-topbar-title">App details</span>
+        <button type="button" class="icon-btn" id="app-modal-close" aria-label="Close app details">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-scroll" id="app-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Store Info / Safe Install Modal -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="modal-sheet info-sheet">
+      <div class="modal-topbar">
+        <span class="modal-topbar-title" id="info-modal-title">About M APP BUILDER STORE</span>
+        <button type="button" class="icon-btn" id="info-modal-close" aria-label="Close store info">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-scroll info-body">
+        <div class="info-hero">
+          <img src="assets/logo-192.png" alt="M APP BUILDER STORE logo" class="info-logo" width="56" height="56" />
+          <div>
+            <h3>M APP BUILDER STORE</h3>
+            <p class="muted">Official distribution hub by M Networks Global</p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h4>Verified Creator Only</h4>
+          <p>
+            Public visitors can browse, share links, and download every app freely with zero login or ads. Only the verified store owner (<code>mustfaarish39-creator</code>) can publish, edit, or remove apps via GitHub &amp; Antigravity.
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h4>How to Install Android APKs</h4>
+          <ol class="info-steps">
+            <li>Tap <strong>Install / Download</strong> on any Android app listing to save the <code>.apk</code> file.</li>
+            <li>Open the downloaded file from your notification bar or <em>Files &rarr; Downloads</em>.</li>
+            <li>If Android asks, allow <strong>Install unknown apps</strong> for your browser or file manager once.</li>
+            <li>Tap <strong>Install</strong> and open your app. You can verify the SHA-256 checksum inside the app details anytime.</li>
+          </ol>
+        </div>
+
+        <div class="info-block">
+          <h4>Zero-Cost Architecture</h4>
+          <p>
+            The storefront is hosted on <strong>GitHub Pages</strong>, app binaries are served globally via <strong>GitHub Releases</strong> (up to 2 GB per file), and download counts sync live from GitHub's public API.
+          </p>
+        </div>
+
+        <div class="info-actions">
+          <a
+            href="https://github.com/mustfaarish39-creator/mbuilderappstore"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            Open GitHub Repository
+          </a>
+          <a
+            href="https://github.com/mustfaarish39-creator/mbuilderappstore/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tonal"
+          >
+            All Releases
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="App screenshot enlarged view" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
