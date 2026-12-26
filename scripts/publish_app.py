@@ -145,12 +145,14 @@ def main() -> int:
     parser.add_argument("--version", default="1.0.0", help="App version string")
     parser.add_argument("--whats-new", default="Initial release on M APP BUILDER STORE.", help="Release notes / changelog")
     parser.add_argument("--file", help="Path to build artifact (APK, EXE, DMG, AppImage, ZIP, etc.)")
+    parser.add_argument("--download-url", help="Direct external download link (e.g. APK link hosted elsewhere)")
+    parser.add_argument("--size", help="Optional display size when using --download-url (e.g. '18.4 MB')")
     parser.add_argument("--web-url", help="Live URL for a Web App listing")
     parser.add_argument("--platform", help="Override platform type (android, windows, macos, linux, web, zip)")
     parser.add_argument("--platform-label", help="Override platform button label")
-    parser.add_argument("--icon", help="Path to square app icon image")
-    parser.add_argument("--banner", help="Path to 16:9 featured banner image")
-    parser.add_argument("--screenshot", action="append", default=[], help="Path to screenshot image (repeatable)")
+    parser.add_argument("--icon", help="Path or URL to square app icon image")
+    parser.add_argument("--banner", help="Path or URL to 16:9 featured banner image")
+    parser.add_argument("--screenshot", action="append", default=[], help="Path or URL to screenshot image (repeatable)")
     parser.add_argument("--tags", help="Comma-separated tags")
     parser.add_argument("--feature", action="append", default=[], help="Feature bullet item (repeatable)")
     parser.add_argument("--requirements", default="", help="System requirements")
@@ -196,6 +198,11 @@ def main() -> int:
     new_platform = None
     release_tag = existing.get("releaseTag") if existing else None
 
+    def resolve_image(val: str, stem: str) -> str:
+        if val.startswith(("http://", "https://")):
+            return val
+        return copy_asset(val, app_id, stem)
+
     if args.file:
         file_path = Path(args.file).expanduser().resolve()
         if not file_path.exists():
@@ -223,21 +230,40 @@ def main() -> int:
             "assetName": file_path.name,
             "releaseTag": tag,
         }
+    elif args.download_url:
+        lower_url = args.download_url.lower()
+        detected_type, detected_label = ("android", "Android APK") if ".apk" in lower_url else ("zip", "Download")
+        for ext, pair in EXT_TO_PLATFORM.items():
+            if ext in lower_url:
+                detected_type, detected_label = pair
+                break
+        plat_type = args.platform or detected_type
+        plat_label = args.platform_label or detected_label
+        filename = args.download_url.rstrip("/").split("/")[-1].split("?")[0] or plat_label
+        new_platform = {
+            "type": plat_type,
+            "label": plat_label,
+            "filename": filename,
+            "url": args.download_url,
+            "size": args.size or "Free",
+            "sha256": None,
+            "assetName": None,
+        }
     elif args.web_url:
         new_platform = {
             "type": "web",
             "label": args.platform_label or "Web App",
             "filename": "Web App",
             "url": args.web_url,
-            "size": "Web App",
+            "size": args.size or "Web App",
             "sha256": None,
             "assetName": None,
         }
 
-    icon_rel = copy_asset(args.icon, app_id, "icon") if args.icon else (existing.get("icon") if existing else "assets/logo-512.png")
-    banner_rel = copy_asset(args.banner, app_id, "banner") if args.banner else (existing.get("banner") if existing else None)
+    icon_rel = resolve_image(args.icon, "icon") if args.icon else (existing.get("icon") if existing else "assets/logo-512.png")
+    banner_rel = resolve_image(args.banner, "banner") if args.banner else (existing.get("banner") if existing else None)
     screenshots_rel = (
-        [copy_asset(s, app_id, f"shot-{i+1}") for i, s in enumerate(args.screenshot)]
+        [resolve_image(s, f"shot-{i+1}") for i, s in enumerate(args.screenshot)]
         if args.screenshot
         else (existing.get("screenshots", []) if existing else [])
     )
