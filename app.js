@@ -7,6 +7,9 @@
   "use strict";
 
   const REPO = "mustfaarish39-creator/mbuilderappstore";
+  const OWNER_LOGIN = "mustfaarish39-creator";
+  const OWNER_EMAIL = "mustfaarish39@gmail.com";
+  const CREATOR_SESSION_KEY = "m_store_creator_session_v1";
   const RELEASES_CACHE_KEY = "m_store_releases_cache_v1";
   const RELEASES_TTL_MS = 5 * 60 * 1000;
   const THEME_KEY = "m_store_theme";
@@ -23,6 +26,9 @@
     selectedPlatformIdx: 0,
     deferredInstallPrompt: null,
     toastTimer: null,
+    creatorTab: "publish",
+    creatorEditingId: null,
+    creatorStatus: null,
   };
 
   // DOM helpers
@@ -51,6 +57,9 @@
     appModalClose: $("app-modal-close"),
     infoModal: $("info-modal"),
     infoModalClose: $("info-modal-close"),
+    creatorModal: $("creator-modal"),
+    creatorModalBody: $("creator-modal-body"),
+    creatorModalClose: $("creator-modal-close"),
     lightbox: $("lightbox"),
     lightboxImg: $("lightbox-img"),
     lightboxClose: $("lightbox-close"),
@@ -757,7 +766,7 @@
   function closeAppModal() {
     el.appModal.hidden = true;
     state.selectedAppId = null;
-    if (el.infoModal.hidden) document.body.style.overflow = "";
+    if (el.infoModal.hidden && el.creatorModal.hidden) document.body.style.overflow = "";
     if (location.hash.startsWith("#app/")) {
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -770,7 +779,7 @@
 
   function closeInfoModal() {
     el.infoModal.hidden = true;
-    if (el.appModal.hidden) document.body.style.overflow = "";
+    if (el.appModal.hidden && el.creatorModal.hidden) document.body.style.overflow = "";
   }
 
   function closeLightbox() {
@@ -903,6 +912,13 @@
       if (e.target === el.infoModal) closeInfoModal();
     });
 
+    $("creator-btn")?.addEventListener("click", openCreatorModal);
+    $("footer-creator-btn")?.addEventListener("click", openCreatorModal);
+    el.creatorModalClose?.addEventListener("click", closeCreatorModal);
+    el.creatorModal?.addEventListener("click", (e) => {
+      if (e.target === el.creatorModal) closeCreatorModal();
+    });
+
     el.lightboxClose.addEventListener("click", closeLightbox);
     el.lightbox.addEventListener("click", (e) => {
       if (e.target === el.lightbox) closeLightbox();
@@ -912,6 +928,7 @@
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!el.lightbox.hidden) closeLightbox();
+        else if (!el.creatorModal.hidden) closeCreatorModal();
         else if (!el.appModal.hidden) closeAppModal();
         else if (!el.infoModal.hidden) closeInfoModal();
       } else if (
@@ -919,7 +936,8 @@
         document.activeElement.tagName !== "INPUT" &&
         document.activeElement.tagName !== "TEXTAREA" &&
         el.appModal.hidden &&
-        el.infoModal.hidden
+        el.infoModal.hidden &&
+        el.creatorModal.hidden
       ) {
         e.preventDefault();
         el.searchInput.focus();
@@ -934,6 +952,597 @@
     });
   }
 
+  /* -------------------- Owner-Only Creator Publish -------------------- */
+  function getCreatorSession() {
+    try {
+      const raw = sessionStorage.getItem(CREATOR_SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        typeof parsed.token === "string" &&
+        parsed.login &&
+        parsed.login.toLowerCase() === OWNER_LOGIN &&
+        parsed.email &&
+        parsed.email.toLowerCase() === OWNER_EMAIL
+      ) {
+        return parsed;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function setCreatorSession(session) {
+    if (!session) sessionStorage.removeItem(CREATOR_SESSION_KEY);
+    else sessionStorage.setItem(CREATOR_SESSION_KEY, JSON.stringify(session));
+  }
+
+  function slugify(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "app";
+  }
+
+  function detectPlatformFromName(filename) {
+    const lower = String(filename || "").toLowerCase();
+    if (lower.endsWith(".apk")) return { type: "android", label: "Android APK" };
+    if (lower.endsWith(".aab")) return { type: "android", label: "Android Bundle" };
+    if (lower.endsWith(".exe")) return { type: "windows", label: "Windows (.exe)" };
+    if (lower.endsWith(".msi")) return { type: "windows", label: "Windows (.msi)" };
+    if (lower.endsWith(".dmg")) return { type: "macos", label: "macOS (.dmg)" };
+    if (lower.endsWith(".pkg")) return { type: "macos", label: "macOS (.pkg)" };
+    if (lower.endsWith(".appimage")) return { type: "linux", label: "Linux AppImage" };
+    if (lower.endsWith(".deb")) return { type: "linux", label: "Linux (.deb)" };
+    if (lower.endsWith(".rpm")) return { type: "linux", label: "Linux (.rpm)" };
+    return { type: "zip", label: "Download" };
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(String(b64 || "").replace(/\s/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function computeSha256Hex(file) {
+    if (!window.crypto || !window.crypto.subtle) return null;
+    const buf = await file.arrayBuffer();
+    const digest = await window.crypto.subtle.digest("SHA-256", buf);
+    return [...new Uint8Array(digest)]
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  function setCreatorStatus(type, text) {
+    state.creatorStatus = text ? { type, text } : null;
+    const box = $("creator-status-box");
+    if (!box) return;
+    if (!state.creatorStatus) {
+      box.hidden = true;
+      box.textContent = "";
+      box.className = "creator-status";
+    } else {
+      box.hidden = false;
+      box.textContent = state.creatorStatus.text;
+      box.className = `creator-status ${state.creatorStatus.type}`;
+    }
+  }
+
+  function openCreatorModal() {
+    state.creatorStatus = null;
+    renderCreatorModal();
+    el.creatorModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCreatorModal() {
+    el.creatorModal.hidden = true;
+    if (el.appModal.hidden && el.infoModal.hidden) document.body.style.overflow = "";
+  }
+
+  async function ghRequest(path, token, options = {}) {
+    const headers = {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      ...(options.headers || {}),
+    };
+    const res = await fetch(`https://api.github.com${path}`, { ...options, headers });
+    const text = await res.text();
+    let json = null;
+    try {
+      json = text ? JSON.parse(text) : null;
+    } catch {
+      json = null;
+    }
+    if (!res.ok) {
+      const msg = (json && json.message) || `GitHub API error (${res.status})`;
+      throw new Error(msg);
+    }
+    return json;
+  }
+
+  async function verifyAndLoginOwner(email, token) {
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const cleanToken = String(token || "").trim();
+
+    if (cleanEmail !== OWNER_EMAIL) {
+      throw new Error(`Access denied. Only ${OWNER_EMAIL} is authorized to publish.`);
+    }
+    if (!cleanToken) {
+      throw new Error("Please enter your GitHub Fine-Grained Personal Access Token.");
+    }
+
+    const user = await ghRequest("/user", cleanToken);
+    if (!user || String(user.login || "").toLowerCase() !== OWNER_LOGIN) {
+      throw new Error(
+        `Access denied. Signed-in GitHub account (${user?.login || "unknown"}) does not match owner ${OWNER_LOGIN}.`
+      );
+    }
+
+    // If token includes user email scope, verify the authorized email matches GitHub
+    try {
+      const emails = await ghRequest("/user/emails", cleanToken);
+      if (Array.isArray(emails)) {
+        const matched = emails.some(
+          (e) => String(e.email || "").toLowerCase() === OWNER_EMAIL && e.verified
+        );
+        if (!matched) {
+          throw new Error(`GitHub account does not have verified email ${OWNER_EMAIL}.`);
+        }
+      }
+    } catch (err) {
+      // Fine-grained tokens scoped only to repository contents return 403 on /user/emails
+      if (!/403|Resource not accessible/i.test(err.message)) throw err;
+    }
+
+    setCreatorSession({
+      login: user.login,
+      email: OWNER_EMAIL,
+      token: cleanToken,
+      verifiedAt: new Date().toISOString(),
+    });
+  }
+
+  async function fetchRemoteCatalog(token) {
+    const repoName = (state.store && state.store.repo) || REPO;
+    const data = await ghRequest(`/repos/${repoName}/contents/data/apps.json?ref=main`, token);
+    return {
+      sha: data.sha,
+      catalog: JSON.parse(base64ToUtf8(data.content)),
+    };
+  }
+
+  async function saveRemoteCatalog(token, catalog, sha, message) {
+    const repoName = (state.store && state.store.repo) || REPO;
+    catalog.store = catalog.store || {};
+    catalog.store.updatedAt = new Date().toISOString().slice(0, 10);
+    const content = utf8ToBase64(JSON.stringify(catalog, null, 2) + "\n");
+    await ghRequest(`/repos/${repoName}/contents/data/apps.json`, token, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, content, sha, branch: "main" }),
+    });
+  }
+
+  async function uploadReleaseAssetFromBrowser(token, tag, appName, version, notes, file) {
+    const repoName = (state.store && state.store.repo) || REPO;
+    let release;
+    try {
+      release = await ghRequest(`/repos/${repoName}/releases/tags/${encodeURIComponent(tag)}`, token);
+    } catch {
+      release = await ghRequest(`/repos/${repoName}/releases`, token, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tag_name: tag,
+          name: `${appName} v${version}`,
+          body: notes || `Release ${appName} v${version} on M APP BUILDER STORE.`,
+        }),
+      });
+    }
+
+    // Delete existing asset with same filename so updates replace cleanly
+    const existingAsset = (release.assets || []).find((a) => a.name === file.name);
+    if (existingAsset) {
+      await ghRequest(`/repos/${repoName}/releases/assets/${existingAsset.id}`, token, {
+        method: "DELETE",
+      });
+    }
+
+    const uploadUrl = `https://uploads.github.com/repos/${repoName}/releases/${release.id}/assets?name=${encodeURIComponent(file.name)}`;
+    const res = await fetch(uploadUrl, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": file.type || "application/octet-stream",
+      },
+      body: file,
+    });
+    const uploaded = await res.json();
+    if (!res.ok) {
+      throw new Error(uploaded?.message || `Failed to upload ${file.name} (${res.status})`);
+    }
+    return uploaded.browser_download_url;
+  }
+
+  function renderCreatorModal() {
+    const session = getCreatorSession();
+    if (!session) {
+      el.creatorModalBody.innerHTML = `
+        <div class="creator-note">
+          <strong>Strict Owner-Only Security:</strong> Only <code>${escapeHtml(OWNER_EMAIL)}</code> (GitHub owner <code>${escapeHtml(OWNER_LOGIN)}</code>) can publish or edit apps on this store. Verification runs directly against GitHub's API — nobody else can log in or spoof your email. Your token stays only in this tab's temporary memory (<code>sessionStorage</code>) and clears when you close the tab or sign out.
+          <br /><br />
+          Need a token? <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a Fine-Grained Token on GitHub &nearr;</a> scoped <strong>only</strong> to <code>mbuilderappstore</code> with <strong>Contents: Read and write</strong>.
+        </div>
+
+        <form class="creator-form" id="creator-login-form">
+          <div class="field">
+            <label for="creator-email">Owner Email</label>
+            <input type="email" id="creator-email" placeholder="${escapeHtml(OWNER_EMAIL)}" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="creator-token">GitHub Personal Access Token</label>
+            <input type="password" id="creator-token" placeholder="github_pat_..." autocomplete="current-password" required />
+            <span class="field-hint">You can also publish anytime directly from any project in Antigravity with zero token entry.</span>
+          </div>
+          <div id="creator-status-box" class="creator-status" hidden></div>
+          <div class="creator-actions">
+            <button type="submit" class="btn-primary" id="creator-login-submit">Verify &amp; Sign In</button>
+          </div>
+        </form>
+      `;
+
+      $("creator-login-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = $("creator-login-submit");
+        btn.disabled = true;
+        btn.textContent = "Verifying…";
+        setCreatorStatus(null, "");
+        try {
+          await verifyAndLoginOwner($("creator-email").value, $("creator-token").value);
+          showToast(`Verified as ${OWNER_LOGIN}`);
+          renderCreatorModal();
+        } catch (err) {
+          setCreatorStatus("error", err.message || "Verification failed.");
+          btn.disabled = false;
+          btn.textContent = "Verify & Sign In";
+        }
+      });
+      return;
+    }
+
+    const editing = state.creatorEditingId
+      ? state.apps.find((a) => a.id === state.creatorEditingId)
+      : null;
+    const editingPlat = editing && editing.platforms && editing.platforms[0];
+    const cats = state.categories.filter((c) => c !== "All");
+
+    el.creatorModalBody.innerHTML = `
+      <div class="creator-banner">
+        <span>Verified owner: <strong>${escapeHtml(session.login)}</strong> (${escapeHtml(session.email)})</span>
+        <button type="button" class="btn-danger-ghost" id="creator-logout-btn">Sign out</button>
+      </div>
+
+      <div class="creator-tabs" role="tablist">
+        <button type="button" class="creator-tab ${state.creatorTab === "publish" ? "active" : ""}" data-creator-tab="publish">
+          ${editing ? "Edit Listing" : "Publish App"}
+        </button>
+        <button type="button" class="creator-tab ${state.creatorTab === "manage" ? "active" : ""}" data-creator-tab="manage">
+          Manage Apps (${state.apps.length})
+        </button>
+      </div>
+
+      <div id="creator-status-box" class="creator-status" ${state.creatorStatus ? "" : "hidden"}>${state.creatorStatus ? escapeHtml(state.creatorStatus.text) : ""}</div>
+
+      ${state.creatorTab === "publish"
+        ? `
+        <form class="creator-form" id="creator-publish-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pub-name">App Name *</label>
+              <input type="text" id="pub-name" required value="${escapeHtml(editing?.name || "")}" placeholder="e.g. M Image Studio" />
+            </div>
+            <div class="field">
+              <label for="pub-id">App ID (slug)</label>
+              <input type="text" id="pub-id" value="${escapeHtml(editing?.id || "")}" placeholder="auto-generated" ${editing ? "readonly" : ""} />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pub-tagline">Short Tagline *</label>
+            <input type="text" id="pub-tagline" required value="${escapeHtml(editing?.tagline || "")}" placeholder="One-line summary shown on cards" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pub-category">Category</label>
+              <select id="pub-category">
+                ${cats.map((c) => `<option value="${escapeHtml(c)}" ${(editing?.category || "Apps") === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="pub-version">Version *</label>
+              <input type="text" id="pub-version" required value="${escapeHtml(editing?.version || "1.0.0")}" placeholder="1.0.0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pub-desc">Full Description</label>
+            <textarea id="pub-desc" placeholder="Describe features and how to use this app…">${escapeHtml(editing?.description || "")}</textarea>
+          </div>
+
+          <div class="field">
+            <label for="pub-whatsnew">What's New (Changelog)</label>
+            <input type="text" id="pub-whatsnew" value="${escapeHtml(editing?.whatsNew || "")}" placeholder="Initial public release on M APP BUILDER STORE." />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pub-file">Upload Build File (APK, EXE, ZIP, DMG…)</label>
+              <input type="file" id="pub-file" accept=".apk,.aab,.exe,.msi,.dmg,.pkg,.AppImage,.deb,.rpm,.zip,.gz" />
+              <span class="field-hint">Uploads directly to GitHub Releases &amp; computes SHA-256 automatically.</span>
+            </div>
+            <div class="field">
+              <label for="pub-web-url">Or Web App / Download URL</label>
+              <input type="url" id="pub-web-url" value="${escapeHtml(editingPlat?.url && !editingPlat.isStorePwa ? editingPlat.url : "")}" placeholder="https://…" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pub-icon">Custom Icon URL (optional)</label>
+              <input type="url" id="pub-icon" value="${escapeHtml(editing?.icon && /^https?:/i.test(editing.icon) ? editing.icon : "")}" placeholder="https://…" />
+            </div>
+            <div class="field">
+              <label for="pub-tags">Tags (comma-separated)</label>
+              <input type="text" id="pub-tags" value="${escapeHtml((editing?.tags || []).join(", "))}" placeholder="Free, Fast, Utility" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pub-requirements">Requirements (optional)</label>
+            <input type="text" id="pub-requirements" value="${escapeHtml(editing?.requirements || "")}" placeholder="Android 9.0+ / Windows 10+ / Modern Browser" />
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="pub-featured" ${editing?.featured ? "checked" : ""} />
+            <span>Feature this app on the store homepage</span>
+          </label>
+
+          <div class="creator-actions">
+            <button type="submit" class="btn-primary" id="pub-submit-btn">
+              ${editing ? "Save & Update Store" : "Publish to Store"}
+            </button>
+            ${editing ? `<button type="button" class="btn-tonal" id="pub-cancel-edit">Cancel edit</button>` : ""}
+          </div>
+        </form>`
+        : `
+        <div class="manage-list">
+          ${state.apps
+            .map(
+              (app) => `
+              <div class="manage-row">
+                <img src="${escapeHtml(safeUrl(app.icon || "assets/logo-192.png"))}" alt="" class="manage-icon" />
+                <div class="manage-info">
+                  <div class="manage-name">${escapeHtml(app.name)}</div>
+                  <div class="manage-meta">${escapeHtml(app.category || "App")} &bull; v${escapeHtml(app.version || "1.0.0")}</div>
+                </div>
+                <div class="manage-btns">
+                  <button type="button" class="btn-install" data-edit-app="${escapeHtml(app.id)}">Edit</button>
+                  <button type="button" class="btn-danger-ghost" data-delete-app="${escapeHtml(app.id)}">Remove</button>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>`
+      }
+    `;
+
+    $("creator-logout-btn")?.addEventListener("click", () => {
+      setCreatorSession(null);
+      state.creatorEditingId = null;
+      state.creatorStatus = null;
+      showToast("Signed out of Creator Publish");
+      renderCreatorModal();
+    });
+
+    el.creatorModalBody.querySelectorAll("[data-creator-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.creatorTab = btn.dataset.creatorTab;
+        if (state.creatorTab === "manage") state.creatorEditingId = null;
+        state.creatorStatus = null;
+        renderCreatorModal();
+      });
+    });
+
+    $("pub-cancel-edit")?.addEventListener("click", () => {
+      state.creatorEditingId = null;
+      state.creatorStatus = null;
+      renderCreatorModal();
+    });
+
+    $("creator-publish-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("pub-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Publishing…";
+      setCreatorStatus(null, "");
+
+      try {
+        const name = $("pub-name").value.trim();
+        const id = ($("pub-id").value.trim() || slugify(name));
+        const tagline = $("pub-tagline").value.trim();
+        const category = $("pub-category").value;
+        const version = $("pub-version").value.trim() || "1.0.0";
+        const description = $("pub-desc").value.trim() || tagline;
+        const whatsNew = $("pub-whatsnew").value.trim() || "Updated release on M APP BUILDER STORE.";
+        const fileInput = $("pub-file");
+        const file = fileInput.files && fileInput.files[0];
+        const webUrl = $("pub-web-url").value.trim();
+        const iconUrl = $("pub-icon").value.trim();
+        const tags = $("pub-tags").value
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+        const requirements = $("pub-requirements").value.trim();
+        const featured = $("pub-featured").checked;
+
+        const { sha, catalog } = await fetchRemoteCatalog(session.token);
+        const apps = Array.isArray(catalog.apps) ? catalog.apps : [];
+        const existing = apps.find((a) => a.id === id);
+
+        let platforms = existing && Array.isArray(existing.platforms) ? [...existing.platforms] : [];
+        let releaseTag = existing?.releaseTag || null;
+        let sizeLabel = existing?.size || "Free";
+
+        if (file) {
+          btn.textContent = "Uploading file…";
+          const detected = detectPlatformFromName(file.name);
+          const tag = `${id}-v${version}`;
+          const sha256 = await computeSha256Hex(file);
+          const sizeStr = formatBytes(file.size) || "File";
+          const dlUrl = await uploadReleaseAssetFromBrowser(
+            session.token,
+            tag,
+            name,
+            version,
+            whatsNew,
+            file
+          );
+          const newPlat = {
+            type: detected.type,
+            label: detected.label,
+            filename: file.name,
+            url: dlUrl,
+            size: sizeStr,
+            sha256,
+            assetName: file.name,
+            releaseTag: tag,
+          };
+          platforms = [newPlat, ...platforms.filter((p) => p.label !== newPlat.label)];
+          releaseTag = tag;
+          sizeLabel = sizeStr;
+        } else if (webUrl) {
+          const newPlat = {
+            type: "web",
+            label: "Web App",
+            filename: "Web App",
+            url: webUrl,
+            size: "Web App",
+            sha256: null,
+            assetName: null,
+          };
+          if (!existing || !existing.platforms?.[0]?.isStorePwa) {
+            platforms = [newPlat];
+            sizeLabel = "Web App";
+          }
+        } else if (!existing) {
+          throw new Error("Please upload a build file (APK/EXE/ZIP) or enter a Web App / Download URL.");
+        }
+
+        const entry = {
+          id,
+          name,
+          tagline,
+          description,
+          developer: existing?.developer || "M Networks Global",
+          category,
+          tags,
+          featured,
+          featuredOrder: existing?.featuredOrder || apps.length + 1,
+          icon: iconUrl || existing?.icon || "assets/logo-512.png",
+          banner: existing?.banner || null,
+          screenshots: existing?.screenshots || [],
+          version,
+          size: sizeLabel,
+          releaseDate: new Date().toISOString().slice(0, 10),
+          whatsNew,
+          releaseTag,
+          downloads: existing?.downloads || 0,
+          features: existing?.features || [],
+          requirements: requirements || existing?.requirements || "",
+          license: existing?.license || "Free",
+          sourceUrl: existing?.sourceUrl || "",
+          platforms,
+        };
+
+        if (existing) {
+          const idx = apps.indexOf(existing);
+          apps[idx] = entry;
+        } else {
+          apps.unshift(entry);
+        }
+        catalog.apps = apps;
+
+        btn.textContent = "Saving catalog…";
+        await saveRemoteCatalog(
+          session.token,
+          catalog,
+          sha,
+          `release(${id}): ${existing ? "update" : "publish"} ${name} v${version} via web`
+        );
+
+        state.apps = catalog.apps;
+        state.creatorEditingId = null;
+        render();
+        setCreatorStatus(
+          "success",
+          `Published ${name} v${version}! GitHub Pages will update live in ~30–60 seconds.`
+        );
+        btn.disabled = false;
+        btn.textContent = "Publish to Store";
+        showToast(`Published ${name} v${version}`);
+      } catch (err) {
+        setCreatorStatus("error", err.message || "Publishing failed.");
+        btn.disabled = false;
+        btn.textContent = editing ? "Save & Update Store" : "Publish to Store";
+      }
+    });
+
+    el.creatorModalBody.querySelectorAll("[data-edit-app]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.creatorEditingId = btn.dataset.editApp;
+        state.creatorTab = "publish";
+        state.creatorStatus = null;
+        renderCreatorModal();
+      });
+    });
+
+    el.creatorModalBody.querySelectorAll("[data-delete-app]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.deleteApp;
+        const app = state.apps.find((a) => a.id === id);
+        if (!app) return;
+        if (!confirm(`Remove "${app.name}" from M APP BUILDER STORE?`)) return;
+        btn.disabled = true;
+        try {
+          const { sha, catalog } = await fetchRemoteCatalog(session.token);
+          catalog.apps = (catalog.apps || []).filter((a) => a.id !== id);
+          await saveRemoteCatalog(session.token, catalog, sha, `chore(store): remove ${id} via web`);
+          state.apps = catalog.apps;
+          render();
+          setCreatorStatus("success", `Removed "${app.name}". GitHub Pages updates in ~30–60 seconds.`);
+          renderCreatorModal();
+        } catch (err) {
+          setCreatorStatus("error", err.message || "Could not remove listing.");
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+
   bindEvents();
   loadCatalog();
 })();
+
