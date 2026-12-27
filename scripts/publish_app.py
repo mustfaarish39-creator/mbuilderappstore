@@ -217,9 +217,28 @@ def main() -> int:
 
         if not args.no_push:
             print(f"Uploading {file_path.name} ({size_str}) to release {tag} on {repo}...")
-            download_url = ensure_release_and_upload(repo, tag, app_name, version, args.whats_new, file_path)
+            try:
+                download_url = ensure_release_and_upload(repo, tag, app_name, version, args.whats_new, file_path)
+                release_tag = tag
+                asset_name = file_path.name
+            except subprocess.CalledProcessError as exc:
+                err_text = (exc.stderr or exc.stdout or str(exc)).strip()
+                if file_path.stat().st_size <= 95 * 1024 * 1024:
+                    print(f"Warning: GitHub Releases upload failed ({err_text}). Falling back to downloads/ on GitHub Pages.")
+                    dl_dir = STORE_ROOT / "downloads"
+                    dl_dir.mkdir(parents=True, exist_ok=True)
+                    dest = dl_dir / file_path.name
+                    shutil.copy2(file_path, dest)
+                    base_url = catalog.get("store", {}).get("storeUrl", "https://mustfaarish39-creator.github.io/mbuilderappstore/").rstrip("/")
+                    download_url = f"{base_url}/downloads/{file_path.name}"
+                    release_tag = None
+                    asset_name = None
+                else:
+                    raise
+        else:
+            release_tag = tag
+            asset_name = file_path.name
 
-        release_tag = tag
         new_platform = {
             "type": plat_type,
             "label": plat_label,
@@ -227,8 +246,8 @@ def main() -> int:
             "url": download_url,
             "size": size_str,
             "sha256": checksum,
-            "assetName": file_path.name,
-            "releaseTag": tag,
+            "assetName": asset_name,
+            "releaseTag": release_tag,
         }
     elif args.download_url:
         lower_url = args.download_url.lower()
