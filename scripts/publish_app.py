@@ -90,7 +90,8 @@ def copy_asset(src_path: str, app_id: str, target_stem: str) -> str:
     dest_dir.mkdir(parents=True, exist_ok=True)
     ext = src.suffix.lower() or ".png"
     dest = dest_dir / f"{target_stem}{ext}"
-    shutil.copy2(src, dest)
+    if src != dest.resolve():
+        shutil.copy2(src, dest)
     return f"assets/apps/{app_id}/{dest.name}"
 
 

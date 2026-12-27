@@ -12,6 +12,7 @@
   "categories": [
     "All",
     "Apps",
+    "Communication",
     "Games",
     "Tools",
     "Productivity",
@@ -20,6 +21,65 @@
     "Web Apps"
   ],
   "apps": [
+    {
+      "id": "ntnp",
+      "name": "NTNP",
+      "tagline": "Offline messaging, voice calls, and local media sharing over Bluetooth, Wi-Fi, and Hotspot — no internet required.",
+      "description": "⚠️ NOTE: This app is currently in active development, so many features may not work properly yet.\n\nNTNP (NETWORKING THE NETWORK OF THE PEOPLE) keeps you connected when mobile data or Wi-Fi internet isn't available. Built for direct peer-to-peer communication, NTNP links nearby Android phones over Bluetooth and local Wi-Fi or Hotspot so you can message, call, share files, and stream media completely offline.\n\nMessages and files automatically pass through nearby NTNP devices to reach people beyond direct Bluetooth range, helping keep everyone connected in low-signal areas, campuses, events, or during outages. On the same Wi-Fi or Hotspot, NTNP also unlocks fast media sharing through WePlay — a built-in local video and photo feed hosted right from any phone with zero external servers or setup commands.\n\nTechnical Details:\n• Package Name: mappbuilder.mtech.mscience.mnetworksofindia.ntnp.ver1.officialrelease\n• Version: 1.0.5 (versionCode: 18)\n• Download Size: 1.69 MB (signed release APK)\n• Internet: Not required\n• Hardware: Bluetooth (required); Microphone (optional, for voice calls & voice notes); Wi-Fi / Hotspot (optional, for WePlay & fast local transfers)\n• Permissions: Bluetooth / Nearby Devices, Microphone, Notifications, Media/Photos access (supports Android 14+ Selected Photos), and background battery exemption for reliable relay\n• Secondary Categories: Social / Utilities",
+      "developer": "M Networks Global",
+      "category": "Communication",
+      "tags": [
+        "Offline",
+        "Bluetooth",
+        "Mesh",
+        "Wi-Fi",
+        "Hotspot",
+        "Chat",
+        "Voice Calls",
+        "WePlay",
+        "In Development"
+      ],
+      "featured": true,
+      "featuredOrder": 3,
+      "icon": "assets/apps/ntnp/icon.png",
+      "banner": "assets/apps/ntnp/banner.webp",
+      "screenshots": [
+        "assets/apps/ntnp/shot-1.webp"
+      ],
+      "version": "1.0.5",
+      "size": "1.7 MB",
+      "releaseDate": "2026-12-27",
+      "whatsNew": "⚠️ In development — some features may not work properly yet.\n\n• 100 MB Sliding-Window Video Cache: Large videos (> 15 MB) now start immediately via a local caching proxy that prefetches 1 MB chunks ahead and automatically deletes old played chunks past 100 MB.\n• Fast Small-Video Playback: Clips ≤ 15 MB now prefetch directly to local cache so they start almost instantly with no HTTP stalling.\n• Live Cache Indicator: Added a real-time Cache: X MB / 100 MB badge while streaming large videos in WePlay and Servers.\n• Bluetooth Compatibility Fix: Resolved the legacy android.permission.BLUETOOTH error on Xiaomi/MIUI devices and improved permission prompts.\n• Improved WePlay & Server Reliability: Fixed local persistence for picked uploads, added server catalog thumbnails, Wi-Fi/Hotspot server discovery cards, remote likes and comments over Wi-Fi/Hotspot, buffering spinners, error messages, and an external player fallback.\n• Stability & Performance Upgrades: Streaming file sends and gateway relays (no large RAM spikes), async video thumbnails, background chat saving, cleaner Wi-Fi/Bluetooth call handling, reuseAddress on LAN restarts, and full removal of unsafe null assertions.",
+      "releaseTag": null,
+      "downloads": 0,
+      "features": [
+        "Direct & Multi-Hop Bluetooth Chat: Send 1-to-1 and group messages offline; nearby phones relay packets automatically to reach out-of-range contacts.",
+        "End-to-End Encrypted Direct Messages: Protect 1-to-1 chats and file transfers with built-in device-to-device encryption.",
+        "Store-and-Forward Relay: Pending messages stay queued safely on participating devices and deliver automatically once the recipient comes back in range.",
+        "1-to-1 Bluetooth Voice Calls: Make live voice calls over Bluetooth with speakerphone routing, mute controls, and ring alerts.",
+        "Voice Notes & File Sharing: Record and play voice messages, share photos, videos, APKs, PDFs, ZIPs, and documents up to 50 MB.",
+        "SOS Emergency Broadcast: Send quick high-priority alerts across the open group to nearby users.",
+        "Fast Wi-Fi / Hotspot Link: Connect phones on the same Wi-Fi or mobile hotspot for faster messaging and media streaming alongside Bluetooth.",
+        "WePlay Local Video & Photo Feed: Host and watch videos or photos directly from a phone with titles, custom thumbnails, likes, comments, and QR code connect.",
+        "Instant Local Streaming: Smooth playback for small clips plus a 100 MB sliding-window cache for large videos (100 MB+, 200 MB+) that automatically clears old played sections as you watch.",
+        "Background Relay Service: Keeps connections and message forwarding active when the screen is off."
+      ],
+      "requirements": "Android 8.0 (Oreo, API 26)+ (target API 37); Bluetooth required; Microphone & Wi-Fi/Hotspot optional; Internet not required",
+      "license": "Free",
+      "sourceUrl": "",
+      "platforms": [
+        {
+          "type": "android",
+          "label": "Android APK",
+          "filename": "NTNP-v1.0.5-release.apk",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/NTNP-v1.0.5-release.apk",
+          "size": "1.7 MB",
+          "sha256": "a98eb7c3e0361e1cf85d7d630632bfdba733fdac66116ecd16c359f751a3e591",
+          "assetName": null,
+          "releaseTag": null
+        }
+      ]
+    },
     {
       "id": "super-shizuku-next",
       "name": "Super Shizuku Next",
