@@ -7,7 +7,7 @@
     "repo": "mustfaarish39-creator/mbuilderappstore",
     "publisher": "M Networks Global",
     "storeUrl": "https://mustfaarish39-creator.github.io/mbuilderappstore/",
-    "updatedAt": "2026-12-26"
+    "updatedAt": "2026-12-27"
   },
   "categories": [
     "All",
@@ -21,13 +21,69 @@
   ],
   "apps": [
     {
+      "id": "super-shizuku-next",
+      "name": "Super Shizuku Next",
+      "tagline": "Enhanced Shizuku-Next with Turbo tuner, non-root Thermal Controller, and Game Spoof Profiles.",
+      "description": "Super Shizuku Next is a custom build of Shizuku-Next (v14.0.47-next) enhanced with a full gaming & performance suite — with all Buy me a coffee prompts removed.\n\nIt keeps every Shizuku-Next feature (Wireless/USB/No-WiFi/Root start, auto-pairing, watchdog/auto-restart, TCP mode, Stealth mode, built-in Shell, Log viewer, File browser, APK Installer, Firewall, Wi-Fi manager, Force Dark, Hiding modes, ADB Modules with WebUI, and Tasker intents) and adds three Material 3 Expressive tools inside the Labs tab:\n\n• Turbo & Overclock Tuner — live CPU/RAM/battery/display/thermal monitor, one-tap presets (Gaming Turbo, Extreme FPS, Cool Down, Reset All), 35+ non-root ADB shell tweaks (Fixed Performance Mode, refresh rate lock, wm size/DPI scaler, animation & blur disable, HWUI renderer, Phantom Process Killer, background cleanup, ART dexopt, Wi-Fi/latency tweaks), custom shell runner, Command Log, and optional Root-only kernel controls.\n• Thermal Controller (Non-Root) — live temperature sparkline, thermal zone viewer, OEM probe, cmd thermalservice override-status 0–4/reset, Emergency Cool Down, and a foreground Thermal Guard service that auto-cools when your phone overheats.\n• High-End Game Spoof Profiles — 8 flagship gaming presets + custom profiles applying real non-root Android Game Mode, game_overlay FPS/downscale/loadingBoost, ANGLE/Vulkan opt-in, and ART speed compile; installs runnable Shizuku-Next ADB modules in one tap; and exports LSPatch JSON / Magisk system.prop configs for true Build.MODEL spoofing.\n\nNote: Non-root ADB (UID 2000) cannot modify kernel clocks or ro.product.model directly. Some OEM ROMs may restrict specific shell commands — check the in-app Command Log for exact status.",
+      "developer": "M Networks Global",
+      "category": "Tools",
+      "tags": [
+        "Shizuku",
+        "Android",
+        "Gaming",
+        "Turbo",
+        "Thermal",
+        "No Root",
+        "Tools"
+      ],
+      "featured": true,
+      "featuredOrder": 2,
+      "icon": "assets/apps/super-shizuku-next/icon.png",
+      "banner": null,
+      "screenshots": [],
+      "version": "14.0.47-next",
+      "size": "7.8 MB",
+      "releaseDate": "2026-12-27",
+      "whatsNew": "Release v14.0.47-next: full Shizuku-Next features, Turbo & Overclock Tuner, non-root Thermal Controller & Thermal Guard, High-End Game Spoof Profiles with ADB module installer, Gaming Turbo Quick Settings tile, and Buy me a coffee prompts removed.",
+      "releaseTag": null,
+      "downloads": 0,
+      "features": [
+        "Full Shizuku-Next v14.0.47-next feature set with Buy me a coffee prompts removed",
+        "Turbo & Overclock Tuner with live monitor, 4 presets, 35+ non-root tweaks & Command Log",
+        "Non-root Thermal Controller with sparkline, override-status & foreground Thermal Guard",
+        "8 flagship Game Spoof Profiles with one-tap Shizuku-Next ADB module installer",
+        "Exports LSPatch JSON, Magisk system.prop & standalone ADB boost scripts",
+        "Gaming Turbo Quick Settings tile + optional Root-only (UID 0) kernel tuning"
+      ],
+      "requirements": "Android 7.0+ (API 24); Wireless Debugging, ADB, or Root",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/rushiranpise/Shizuku-Next",
+      "platforms": [
+        {
+          "type": "android",
+          "label": "Android APK",
+          "filename": "SuperShizukuNext-release.apk",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/SuperShizukuNext-release.apk",
+          "size": "7.8 MB",
+          "sha256": "492e621adc5fcbf0aad9e5337705419b69fca71d1c6d4b17034b6cd981f8d3db",
+          "assetName": null
+        }
+      ]
+    },
+    {
       "id": "m-app-builder-store",
       "name": "M APP BUILDER STORE",
       "tagline": "Official app store client — install on your phone or desktop for fast access to new releases.",
       "description": "M APP BUILDER STORE is the official distribution hub for apps, utilities, games, and web tools built by M Networks Global. Every listing is curated and published directly by the verified creator — zero third-party uploads, zero ads, and direct downloads hosted on GitHub Releases.\n\nInstall this storefront right onto your Android, iOS, Windows, or macOS home screen as a lightweight Progressive Web App (PWA) to browse new releases, copy direct share links, check version details and SHA-256 checksums, and download updates with one tap.",
       "developer": "M Networks Global",
       "category": "Web Apps",
-      "tags": ["Official", "Store", "PWA", "Free", "No Ads"],
+      "tags": [
+        "Official",
+        "Store",
+        "PWA",
+        "Free",
+        "No Ads"
+      ],
       "featured": true,
       "featuredOrder": 1,
       "icon": "assets/logo-512.png",
