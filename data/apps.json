@@ -26,8 +26,8 @@
     {
       "id": "wrm-v1",
       "name": "WRM V1 - WINDOWS RAM IS MINE",
-      "tagline": "Upcoming Windows RAM control & performance project — WRM BETA V1 coming soon.",
-      "description": "WRM V1 - WINDOWS RAM IS MINE (WRM BETA V1) is an upcoming Windows memory utility by M Networks Global, currently in development and coming soon to M APP BUILDER STORE.\n\nNote: This project will remain listed under Upcoming even after launch — when launched, opening this listing will show a 'This app is launched!' banner with the live download.",
+      "tagline": "Replace Windows explorer.exe (~250 MB RAM → 15–30 MB RAM) with a lightweight shell + copy-and-run AI agent prompts to make your PC fast.",
+      "description": "WRM V1 - WINDOWS RAM IS MINE (WRM BETA V1) is an upcoming lightweight Windows shell & performance kit designed to replace heavy Windows explorer.exe (~250 MB RAM) with an ultra-light alternative that uses just ~15–30 MB RAM — freeing up memory and making your computer noticeably faster.\n\nWhat's Inside:\n• Explorer.exe Replacement: Swap out the heavy default Windows shell (~250 MB RAM) for a minimal, fast replacement running at roughly 15–30 MB RAM.\n• Copy-and-Run AI Agent Prompts: Includes ready-made prompts you simply copy and paste into any AI agent running on your computer to safely apply the replacement, tune memory usage, and speed up your PC — no complicated manual setup.\n• Built for Speed & Low-RAM PCs: Ideal for older laptops, 4 GB / 8 GB RAM machines, gaming setups, and users who want instant responsiveness with minimal background overhead.\n• Safe & Reversible: Designed around keeping your desktop functional and letting you restore standard Windows explorer.exe anytime.\n\nNote: This project is currently in Upcoming (WRM BETA V1). It will remain listed under Upcoming even after launch — when launched, opening this listing will show a 'This app is launched!' banner along with the live release.",
       "developer": "M Networks Global",
       "category": "Upcoming",
       "status": "upcoming",
@@ -37,10 +37,12 @@
       "tags": [
         "Windows",
         "RAM",
-        "Memory",
-        "Utility",
-        "Beta",
+        "Explorer",
+        "Lightweight",
+        "Performance",
+        "AI Prompts",
         "Upcoming",
+        "Beta",
         "WRM"
       ],
       "featured": true,
@@ -53,11 +55,17 @@
       "version": "1.0.0-beta",
       "size": "Coming soon",
       "releaseDate": "2026-12-29",
-      "whatsNew": "Added to Upcoming on M APP BUILDER STORE as WRM BETA V1. Stay tuned for launch!",
+      "whatsNew": "Updated with minimalist logo, full explorer.exe RAM reduction details (~250 MB → 15–30 MB), and copy-and-run AI agent prompt workflow.",
       "releaseTag": null,
       "downloads": 0,
-      "features": [],
-      "requirements": "Windows (details will be announced at launch)",
+      "features": [
+        "Dramatic RAM Reduction: Cuts shell memory footprint from ~250 MB (explorer.exe) down to ~15–30 MB.",
+        "Windows explorer.exe Replacement: Ultra-lightweight desktop/shell replacement built for speed and low overhead.",
+        "Copy-and-Run AI Agent Prompts: Ready-to-use prompts you simply copy and run in any AI agent working on your computer to speed up your PC.",
+        "Faster Everyday Performance: Frees RAM for browsers, games, coding tools, and low-spec laptops.",
+        "Permanent Launch Tracker: Stays in Upcoming after release and displays 'This app is launched!' when opened."
+      ],
+      "requirements": "Windows PC (exact supported versions & setup instructions will be posted at launch)",
       "license": "Free",
       "sourceUrl": "",
       "platforms": [
