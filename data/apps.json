@@ -27,7 +27,7 @@
       "id": "wrm",
       "name": "WRM v1 Beta",
       "tagline": "Lightweight Rust + Slint Windows 10/11 shell replacement (~70 MB idle) + bundled OPTIMIZE WINDOW safe optimizer & guide.",
-      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta is a portable, single-binary Windows 10/11 desktop shell and built-in app suite architected in Rust + Slint (FemtoVG / Software renderer, static MSVC CRT +crt-static, zero Chromium/Electron bloat).\n\n⚠️ BUILD NOTE: Because this cloud release VM runs Linux with crates.io blocked (HTTP 403), WRM-v1-Beta-win64.zip ships the complete, organized Rust + Slint source bundle (42 files) with Install.bat, Uninstall.bat, Build-WRM-Windows.bat (one-click Windows MSVC build -> WRM.exe), .github/workflows/build-windows.yml (free GitHub Actions Windows runner build), icon.ico/icon.png, README.txt, store_manifest.json, AND the bundled OPTIMIZE WINDOW/ folder.\n\nEmergency Recovery: Always binds Ctrl + Alt + Shift + E globally to launch C:\\Windows\\explorer.exe immediately.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset:\n   • 1) Recommended Gaming Preset (safest default — keeps VBS unchanged)\n   • 2) Full Gaming Preset (same + VBS OFF for extra FPS; note WSL2/Docker need VBS/Hyper-V)\n   • 3) Custom Mode (choose every tweak Y/N)\n4. Restart your PC once. Use the optional Start Gaming.lnk Desktop shortcut before gaming.\n5. Undo anytime: Double-click Revert-Optimizations.cmd to restore every single original setting from backup_state.json.\n\nSAFETY GUARANTEES:\n• NEVER disables Windows Defender\n• NEVER uninstalls apps or deletes personal, browser, or WhatsApp data\n• NEVER touches Sleep (hiberfil.sys), EdgeWebView, audio, GPU, thermal (esif_uf/dptf), SSD/RAID, or IT-managed services\n• Full guide included as OPTIMIZE-WINDOW-GUIDE.md",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta is a portable, single-binary Windows 10/11 desktop shell and built-in app suite architected in Rust + Slint (FemtoVG / Software renderer, static MSVC CRT +crt-static, zero Chromium/Electron bloat).\n\nReady to run out of the box: WRM-v1-Beta-win64.zip includes the prebuilt WRM.exe (8.7 MB), Install.bat, Uninstall.bat, README.txt, icon.ico, and the bundled OPTIMIZE WINDOW/ toolkit.\n\nEmergency Recovery: Always binds Ctrl + Alt + Shift + E globally to launch C:\\Windows\\explorer.exe immediately.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
       "category": "Projects",
       "section": "projects",
@@ -51,9 +51,9 @@
         "assets/apps/wrm/banner.webp"
       ],
       "version": "1.0.0-beta",
-      "size": "309 KB",
+      "size": "5.0 MB",
       "releaseDate": "2026-12-29",
-      "whatsNew": "v1.0.0-beta Projects release: Complete 3-phase Rust + Slint WRM architecture (taskbar dock, Spotlight launcher, Control Center, Clipboard/Symbol picker, Screen Clipper, Files, TaskMgr, Notepad, Calc/Timers, Notes, Settings, Photo Viewer, Paint, Media Player), Install.bat, Uninstall.bat, Build-WRM-Windows.bat, GitHub Actions Windows workflow, AND bundled OPTIMIZE WINDOW toolkit with full step-by-step guide (OPTIMIZE-WINDOW-GUIDE.md).",
+      "whatsNew": "Prebuilt WRM.exe (x64, +crt-static, LTO) now included inside WRM-v1-Beta-win64.zip! Double-click WRM.exe to test, or Install.bat to install.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -65,7 +65,7 @@
         "Self-elevating Install.bat (with registry backup & CLI file associations) & Uninstall.bat",
         "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json & OPTIMIZE-WINDOW-GUIDE.md"
       ],
-      "requirements": "Windows 10 / 11 (x64); Rust/MSVC needed once to compile WRM.exe via Build-WRM-Windows.bat (or free GitHub Actions Windows runner); OPTIMIZE WINDOW requires zero extra tools.",
+      "requirements": "Windows 10 / 11 (x64); zero developer tools needed — prebuilt WRM.exe (+crt-static) included.",
       "license": "MIT",
       "sourceUrl": "https://github.com/mustfaarish39-creator/mbuilderappstore",
       "platforms": [
@@ -74,8 +74,8 @@
           "label": "WRM v1 Beta (win64.zip)",
           "filename": "WRM-v1-Beta-win64.zip",
           "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta-win64.zip",
-          "size": "309 KB",
-          "sha256": "bdbae447403fdb25d39ebc0b49788ea1f0e07df73dfdd2be8b0a308f129e26fa",
+          "size": "5.0 MB",
+          "sha256": "de8d254c3b4cc5edddcf857b474f9f65498f218468b1404077b53e35f712f2b2",
           "assetName": null
         },
         {
