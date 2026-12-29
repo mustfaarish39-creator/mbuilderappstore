@@ -25,7 +25,7 @@
   "apps": [
     {
       "id": "wrm",
-      "name": "WRM v1 Beta",
+      "name": "WRM v1 Beta 2",
       "tagline": "Lightweight Rust + Slint Windows 10/11 shell replacement (~70 MB idle) + bundled OPTIMIZE WINDOW safe optimizer & guide.",
       "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta is a portable, single-binary Windows 10/11 desktop shell and built-in app suite architected in Rust + Slint (FemtoVG / Software renderer, static MSVC CRT +crt-static, zero Chromium/Electron bloat).\n\nReady to run out of the box: WRM-v1-Beta-win64.zip includes the prebuilt WRM.exe (8.7 MB), Install.bat, Uninstall.bat, README.txt, icon.ico, and the bundled OPTIMIZE WINDOW/ toolkit.\n\nEmergency Recovery: Always binds Ctrl + Alt + Shift + E globally to launch C:\\Windows\\explorer.exe immediately.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
@@ -50,10 +50,10 @@
       "screenshots": [
         "assets/apps/wrm/banner.webp"
       ],
-      "version": "1.0.0-beta",
-      "size": "5.0 MB",
+      "version": "1.0.0-beta.2",
+      "size": "5.8 MB",
       "releaseDate": "2026-12-29",
-      "whatsNew": "Prebuilt WRM.exe (x64, +crt-static, LTO) now included inside WRM-v1-Beta-win64.zip! Double-click WRM.exe to test, or Install.bat to install.",
+      "whatsNew": "WRM v1 Beta 2: Windows 11-style desktop surface with built-in Bloom gradient + custom Wallpaper picker & reset, colorful visible app icons for all 11 integrated apps (zero blank/black boxes), and + Add App to Dock to pin any .exe/.lnk right onto your taskbar!",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -71,11 +71,11 @@
       "platforms": [
         {
           "type": "windows",
-          "label": "WRM v1 Beta (win64.zip)",
-          "filename": "WRM-v1-Beta-win64.zip",
-          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta-win64.zip",
-          "size": "5.0 MB",
-          "sha256": "de8d254c3b4cc5edddcf857b474f9f65498f218468b1404077b53e35f712f2b2",
+          "label": "WRM v1 Beta 2 (win64.zip)",
+          "filename": "WRM-v1-Beta2-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta2-win64.zip",
+          "size": "5.8 MB",
+          "sha256": "765e7daf584672448e85ced7729348ab92fdb194523a7ece482398aa4343865e",
           "assetName": null
         },
         {
