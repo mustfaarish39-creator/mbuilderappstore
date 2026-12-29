@@ -144,9 +144,20 @@
       ios: "iOS",
       web: "Web App",
       project: "Project",
+      upcoming: "Upcoming",
       zip: "Archive",
     };
     return map[String(type || "").toLowerCase()] || "App";
+  }
+
+  function isUpcoming(app) {
+    if (!app) return false;
+    const plat = primaryPlatform(app);
+    return (
+      String(app.status || "").toLowerCase() === "upcoming" ||
+      app.category === "Upcoming" ||
+      String(plat.type || "").toLowerCase() === "upcoming"
+    );
   }
 
   /* -------------------- Theme -------------------- */
@@ -275,7 +286,7 @@
       state.store = data.store || {};
       state.categories = Array.isArray(data.categories) && data.categories.length
         ? data.categories
-        : ["All", "Apps", "Communication", "Games", "Tools", "Productivity", "AI & Media", "Utilities", "Web Apps", "Projects"];
+        : ["All", "Apps", "Communication", "Games", "Tools", "Productivity", "AI & Media", "Utilities", "Web Apps", "Projects", "Upcoming"];
       state.apps = Array.isArray(data.apps) ? data.apps : [];
       render();
 
@@ -862,7 +873,7 @@
       if (!btn) return;
       const cat = btn.dataset.cat;
       state.activeCategory = cat;
-      state.activeTab = cat === "All" ? "all" : state.categories.includes(cat) && ["Games", "Tools", "Web Apps", "Projects"].includes(cat) ? cat : "all";
+      state.activeTab = cat === "All" ? "all" : state.categories.includes(cat) && ["Games", "Tools", "Web Apps", "Projects", "Upcoming"].includes(cat) ? cat : "all";
       render();
     });
 

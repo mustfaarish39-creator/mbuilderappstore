@@ -1612,7 +1612,14 @@ code {
 }
 
 /* Responsive */
-@media (max-width: 980px) {
+@media (max-width: 1220px) {
+  .nav-tab {
+    padding: 0 10px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 1080px) {
   .header-nav {
     display: none;
   }
