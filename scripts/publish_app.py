@@ -151,6 +151,9 @@ def main() -> int:
     parser.add_argument("--web-url", help="Live URL for a Web App listing")
     parser.add_argument("--project-url", help="URL for a Project listing (repo, demo, docs, or release page)")
     parser.add_argument("--upcoming", action="store_true", help="List as Upcoming / Coming soon (no download required)")
+    parser.add_argument("--keep-in-upcoming", action="store_true", help="Keep listing visible in Upcoming tab even after launch")
+    parser.add_argument("--launched", action="store_true", help="Mark a previously upcoming app as Launched (shows 'This app is launched!' banner)")
+    parser.add_argument("--launch-note", help="Optional custom message shown in the Launched banner")
     parser.add_argument("--release-date", help="Optional release or target date (YYYY-MM-DD)")
     parser.add_argument("--platform", help="Override platform type (android, windows, macos, linux, web, project, upcoming, zip)")
     parser.add_argument("--platform-label", help="Override platform button label")
@@ -329,6 +332,20 @@ def main() -> int:
     else:
         platforms = [new_platform] if new_platform else (existing.get("platforms", []) if existing else [])
 
+    has_live_artifact = bool(args.file or args.download_url or args.web_url or args.project_url)
+    keep_in_upcoming = bool(args.keep_in_upcoming or (existing and existing.get("keepInUpcoming")))
+    is_launched = bool(
+        args.launched
+        or (keep_in_upcoming and has_live_artifact)
+        or (existing and existing.get("launched") and not args.upcoming)
+    )
+    if is_launched:
+        computed_status = "launched"
+    elif args.upcoming or args.category == "Upcoming":
+        computed_status = "upcoming"
+    else:
+        computed_status = existing.get("status") if (existing and not has_live_artifact) else "live"
+
     entry = {
         "id": app_id,
         "name": app_name,
@@ -336,7 +353,10 @@ def main() -> int:
         "description": args.description or (existing.get("description") if existing else (args.tagline or app_name)),
         "developer": args.developer or (existing.get("developer") if existing else "M Networks Global"),
         "category": args.category or (existing.get("category") if existing else "Apps"),
-        "status": "upcoming" if (args.upcoming or args.category == "Upcoming") else (existing.get("status") if existing and not (args.file or args.download_url or args.web_url) else "live"),
+        "status": computed_status,
+        "keepInUpcoming": keep_in_upcoming,
+        "launched": is_launched,
+        "launchNote": args.launch_note or (existing.get("launchNote", "") if existing else ""),
         "tags": [t.strip() for t in args.tags.split(",") if t.strip()] if args.tags else (existing.get("tags", []) if existing else []),
         "featured": args.featured or (existing.get("featured", False) if existing else False),
         "featuredOrder": existing.get("featuredOrder", len(apps) + 1) if existing else len(apps) + 1,

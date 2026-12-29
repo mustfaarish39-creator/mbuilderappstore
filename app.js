@@ -150,8 +150,16 @@
     return map[String(type || "").toLowerCase()] || "App";
   }
 
-  function isUpcoming(app) {
+  function isLaunchedFromUpcoming(app) {
     if (!app) return false;
+    return (
+      app.launched === true ||
+      String(app.status || "").toLowerCase() === "launched"
+    );
+  }
+
+  function isUpcoming(app) {
+    if (!app || isLaunchedFromUpcoming(app)) return false;
     const plat = primaryPlatform(app);
     return (
       String(app.status || "").toLowerCase() === "upcoming" ||
@@ -310,7 +318,13 @@
     let list = [...state.apps];
 
     if (state.activeCategory !== "All") {
-      list = list.filter((a) => a.category === state.activeCategory);
+      if (state.activeCategory === "Upcoming") {
+        list = list.filter(
+          (a) => a.category === "Upcoming" || a.keepInUpcoming === true || isLaunchedFromUpcoming(a)
+        );
+      } else {
+        list = list.filter((a) => a.category === state.activeCategory);
+      }
     }
 
     if (q) {
@@ -380,24 +394,31 @@
     el.featuredGrid.innerHTML = featured
       .map((app) => {
         const plat = primaryPlatform(app);
+        const upcoming = isUpcoming(app);
+        const launched = isLaunchedFromUpcoming(app);
         const cover = app.banner || (app.screenshots && app.screenshots[0]) || "assets/hero-banner.webp";
+        const badgeText = launched ? "Launched" : (upcoming ? "Upcoming" : (app.category || "Featured"));
+        const subText = upcoming
+          ? "Coming soon"
+          : (launched ? "This app is launched" : `${platformShortLabel(plat.type)} • v${app.version || "1.0.0"}`);
+        const actionLabel = upcoming ? "Soon" : (plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install"));
         return `
           <article class="featured-card" data-open-app="${escapeHtml(app.id)}">
             <div class="featured-cover">
               <img src="${escapeHtml(safeUrl(cover))}" alt="${escapeHtml(app.name)} banner" loading="lazy" />
-              <span class="featured-badge">${escapeHtml(app.category || "Featured")}</span>
+              <span class="featured-badge">${escapeHtml(badgeText)}</span>
             </div>
             <div class="featured-body">
               <img src="${escapeHtml(safeUrl(app.icon || "assets/logo-192.png"))}" alt="${escapeHtml(app.name)} icon" class="app-icon-md" loading="lazy" />
               <div class="featured-info">
                 <h3 class="featured-name"><button type="button" class="card-title-btn" data-open-app="${escapeHtml(app.id)}">${escapeHtml(app.name)}</button></h3>
-                <p class="featured-sub">${escapeHtml(platformShortLabel(plat.type))} &bull; v${escapeHtml(app.version || "1.0.0")}</p>
+                <p class="featured-sub">${escapeHtml(subText)}</p>
               </div>
               <button
                 type="button"
-                class="btn-install"
+                class="btn-install ${upcoming ? "btn-soon" : ""}"
                 data-install-app="${escapeHtml(app.id)}"
-              >${plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install")}</button>
+              >${actionLabel}</button>
             </div>
           </article>
         `;
@@ -413,8 +434,14 @@
       return;
     }
     const ranked = [...state.apps]
+      .filter((a) => !isUpcoming(a))
       .sort((a, b) => (b.downloads || 0) - (a.downloads || 0))
       .slice(0, 9);
+
+    if (ranked.length === 0) {
+      el.topSection.hidden = true;
+      return;
+    }
 
     el.topSection.hidden = false;
     el.topList.innerHTML = ranked
@@ -437,7 +464,7 @@
               type="button"
               class="btn-install"
               data-install-app="${escapeHtml(app.id)}"
-            >${plat.type === "web" ? "Open" : "Install"}</button>
+            >${plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install")}</button>
           </div>
         `;
       })
@@ -458,7 +485,9 @@
 
     el.catalogCount.textContent = state.activeCategory === "Projects"
       ? `Showing ${list.length} ${list.length === 1 ? "project" : "projects"}`
-      : `Showing ${list.length} ${list.length === 1 ? "app" : "apps"}`;
+      : state.activeCategory === "Upcoming"
+        ? `Showing ${list.length} upcoming`
+        : `Showing ${list.length} ${list.length === 1 ? "app" : "apps"}`;
 
     if (list.length === 0) {
       el.appsGrid.innerHTML = "";
@@ -467,6 +496,9 @@
       if (state.activeCategory === "Projects" && !state.search.trim()) {
         if (emptyTitle) emptyTitle.textContent = "No projects published yet";
         if (emptyDesc) emptyDesc.textContent = "Source code, prototypes, and builds from M Networks Global will appear here.";
+      } else if (state.activeCategory === "Upcoming" && !state.search.trim()) {
+        if (emptyTitle) emptyTitle.textContent = "No upcoming releases yet";
+        if (emptyDesc) emptyDesc.textContent = "Future apps and projects from M Networks Global will appear here before launch.";
       } else {
         if (emptyTitle) emptyTitle.textContent = "No matching apps found";
         if (emptyDesc) emptyDesc.textContent = "Try another search term or clear your category filter.";
@@ -477,8 +509,13 @@
       el.appsGrid.innerHTML = list
         .map((app) => {
           const plat = primaryPlatform(app);
+          const upcoming = isUpcoming(app);
+          const launched = isLaunchedFromUpcoming(app);
           const uniquePlatforms = [...new Set((app.platforms || []).map((p) => platformShortLabel(p.type)))];
-          const actionLabel = plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install");
+          const actionLabel = upcoming ? "Soon" : (plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install"));
+          const metaLabel = upcoming
+            ? (app.releaseDate ? `Target ${formatDate(app.releaseDate)}` : "Coming soon")
+            : (launched ? "This app is launched" : `${app.size || plat.size || "Free"} • ${formatNumber(app.downloads || 0)} dl`);
           return `
             <article class="app-card" data-open-app="${escapeHtml(app.id)}">
               <div class="app-card-top">
@@ -490,14 +527,15 @@
               </div>
               <p class="app-card-tagline">${escapeHtml(app.tagline || "")}</p>
               <div class="app-card-badges">
+                ${launched ? `<span class="pill pill-launched">Launched</span>` : ""}
                 ${uniquePlatforms.map((l) => `<span class="pill pill-platform">${escapeHtml(l)}</span>`).join("")}
-                <span class="pill pill-version">v${escapeHtml(app.version || "1.0.0")}</span>
+                <span class="pill pill-version">${upcoming ? "Upcoming" : `v${escapeHtml(app.version || "1.0.0")}`}</span>
               </div>
               <div class="app-card-footer">
-                <span class="app-card-meta">${escapeHtml(app.size || plat.size || "Free")} &bull; ${formatNumber(app.downloads || 0)} dl</span>
+                <span class="app-card-meta">${escapeHtml(metaLabel)}</span>
                 <button
                   type="button"
-                  class="btn-install"
+                  class="btn-install ${upcoming ? "btn-soon" : ""}"
                   data-install-app="${escapeHtml(app.id)}"
                 >${actionLabel}</button>
               </div>
@@ -548,12 +586,20 @@
     }
 
     const url = safeUrl(platform.url);
+    if (isUpcoming(app) && url === "#") {
+      showToast(`${app.name} is coming soon — check back for the release!`);
+      return;
+    }
     if (url === "#") {
-      showToast("Download link coming soon.");
+      if (isLaunchedFromUpcoming(app)) {
+        showToast(`${app.name} is launched!`);
+      } else {
+        showToast("Download link coming soon.");
+      }
       return;
     }
 
-    if (platform.type === "web" || platform.type === "project") {
+    if (platform.type === "web" || platform.type === "project" || platform.type === "upcoming") {
       window.open(url, "_blank", "noopener,noreferrer");
       return;
     }
@@ -584,16 +630,26 @@
     const activePlat = platforms[activeIdx];
     const screenshots = Array.isArray(app.screenshots) ? app.screenshots : [];
 
+    const upcoming = isUpcoming(app);
+    const launched = isLaunchedFromUpcoming(app);
     const shareUrl = `${location.origin}${location.pathname}#app/${encodeURIComponent(app.id)}`;
     const primaryLabel = activePlat.isStorePwa
       ? "Install Store App"
-      : activePlat.type === "project"
-        ? (activePlat.label || "View Project")
-        : activePlat.type === "web"
-          ? `Open ${activePlat.label || "Web App"}`
-          : `Download ${activePlat.label || platformShortLabel(activePlat.type)}`;
+      : upcoming
+        ? (safeUrl(activePlat.url) !== "#" ? "Preview Upcoming" : "Coming Soon")
+        : activePlat.type === "project"
+          ? (activePlat.label || "View Project")
+          : activePlat.type === "web"
+            ? `Open ${activePlat.label || "Web App"}`
+            : `Download ${activePlat.label || platformShortLabel(activePlat.type)}`;
 
     el.appModalBody.innerHTML = `
+      ${launched
+        ? `<div class="launched-banner" role="status">
+            <strong>This app is launched!</strong>
+            <span>${escapeHtml(app.launchNote || "Available now — download or open using the button below.")}</span>
+          </div>`
+        : ""}
       <div class="detail-header">
         <img src="${escapeHtml(safeUrl(app.icon || "assets/logo-192.png"))}" alt="${escapeHtml(app.name)} icon" class="detail-icon" />
         <div class="detail-head-info">

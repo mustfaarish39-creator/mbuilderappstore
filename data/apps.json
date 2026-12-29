@@ -24,6 +24,55 @@
   ],
   "apps": [
     {
+      "id": "wrm-v1",
+      "name": "WRM V1 - WINDOWS RAM IS MINE",
+      "tagline": "Upcoming Windows RAM control & performance project — WRM BETA V1 coming soon.",
+      "description": "WRM V1 - WINDOWS RAM IS MINE (WRM BETA V1) is an upcoming Windows memory utility by M Networks Global, currently in development and coming soon to M APP BUILDER STORE.\n\nNote: This project will remain listed under Upcoming even after launch — when launched, opening this listing will show a 'This app is launched!' banner with the live download.",
+      "developer": "M Networks Global",
+      "category": "Upcoming",
+      "status": "upcoming",
+      "keepInUpcoming": true,
+      "launched": false,
+      "launchNote": "",
+      "tags": [
+        "Windows",
+        "RAM",
+        "Memory",
+        "Utility",
+        "Beta",
+        "Upcoming",
+        "WRM"
+      ],
+      "featured": true,
+      "featuredOrder": 5,
+      "icon": "assets/apps/wrm-v1/icon.png",
+      "banner": "assets/apps/wrm-v1/banner.webp",
+      "screenshots": [
+        "assets/apps/wrm-v1/shot-1.webp"
+      ],
+      "version": "1.0.0-beta",
+      "size": "Coming soon",
+      "releaseDate": "2026-12-29",
+      "whatsNew": "Added to Upcoming on M APP BUILDER STORE as WRM BETA V1. Stay tuned for launch!",
+      "releaseTag": null,
+      "downloads": 0,
+      "features": [],
+      "requirements": "Windows (details will be announced at launch)",
+      "license": "Free",
+      "sourceUrl": "",
+      "platforms": [
+        {
+          "type": "upcoming",
+          "label": "Coming soon",
+          "filename": "Upcoming",
+          "url": "#",
+          "size": "Coming soon",
+          "sha256": null,
+          "assetName": null
+        }
+      ]
+    },
+    {
       "id": "ma64t",
       "name": "MA64T",
       "tagline": "Dark-mode, mobile-first Bitcoin-style virtual SHA-256 coin mining & wallet simulator — virtual points only, no real money.",

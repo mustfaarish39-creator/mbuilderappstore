@@ -525,6 +525,42 @@ code {
   color: var(--on-accent);
 }
 
+.btn-install.btn-soon {
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+  padding: 0 14px;
+}
+
+.btn-install.btn-soon:hover {
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+  filter: brightness(0.96);
+}
+
+.pill-launched {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.launched-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--accent-text);
+  font-size: 13.5px;
+}
+
+.launched-banner strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--accent-text);
+}
+
 /* Hero Banner */
 .hero-section {
   padding-top: 8px;
