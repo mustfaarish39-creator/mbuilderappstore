@@ -25,9 +25,9 @@
   "apps": [
     {
       "id": "wrm",
-      "name": "WRM v1 Beta 6",
-      "tagline": "True Windows 11 Look Under 50 MB RAM: Real Native Extracted Icons + Windows 11 Bloom Wallpaper + Floating Glass Dock + Service RAM Shield.",
-      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.6 is a clean-room Windows 11–style desktop shell and built-in app suite architected in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron bloat) running well under 50 MB RAM (~13–35 MB idle).\n\nWhat's New in Beta 6:\n• Authentic Windows Icons Extracted Directly: Extracts real 32×32 Windows icons via Win32 SHGetFileInfoW / ExtractIconExW from explorer.exe, taskmgr.exe, notepad.exe, calc.exe, mspaint.exe, control.exe, powershell.exe, imageres.dll, your real Desktop shortcuts, and any app pinned via + Add App to Dock (plus crisp vector SVG fallbacks — zero fake letter circles!).\n• Real Windows 11 Bloom Wallpaper & Live Desktop Sync: Automatically loads your active Windows desktop wallpaper (or embedded 1600×900 Windows 11 dark Bloom) with adaptive glass accent tinting.\n• True Borderless Desktop Shell + Windows 11 4-Pane Start Logo: Launches borderless fullscreen when replacing Explorer (with 1-click Full / Window toggle).\n• Automatic Old-Services RAM Shield + 4-page guide.pdf: Install.bat backs up and stops SysMain, WSearch, DiagTrack, DoSvc, Xbox services, Widgets, SearchHost, StartMenuExperienceHost, ShellExperienceHost & Edge Startup Boost; Uninstall.bat cleanly restores everything.\n• Cursor Auto-Hide Floating Glass Dock + Dynamic Center Pill + Lazy RAM: 1-click 2FA/OTP copy, Focus Timer, Audio Waveform, AI Quota Rings, Window Switcher (Alt+Q), WorkingSet idle trim & Crash-Guard (--guard / --try / --restore / Ctrl+Alt+Shift+E).\n\nReady to run out of the box: WRM-v1-Beta6-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, assets/win11_bloom.jpg, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta6-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
+      "name": "WRM v1 Beta 7",
+      "tagline": "Looks Like Windows 11 (~33.9 MB RAM Verified): Authentic Icons, Bloom Wallpaper, Centered Start Menu, Quick Settings & Service RAM Shield.",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.7 is a clean-room Windows 11 desktop shell and built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron bloat) verified running at ~33.9 MB RAM on Windows.\n\nWhat's New in Beta 7:\n• Authentic Windows 11 Visual Fidelity: Clean Windows 11 Desktop (This PC, Recycle Bin, Files, Terminal, Settings + your real Desktop shortcuts), full-width frosted Acrylic Taskbar with Windows 11 4-pane Start button, rounded Search bar, Task View Switcher, and clean System Tray SVGs (Wi-Fi, Volume, Battery, Clock/Date).\n• Authentic Windows 11 Centered Start Menu & Quick Settings: Pinned 6×2 grid of real Windows icons extracted directly from explorer.exe, taskmgr.exe, notepad.exe, calc.exe, mspaint.exe, control.exe, powershell.exe & imageres.dll, plus inline math/search and compact Quick Settings flyout.\n• Real Windows 11 Bloom Wallpaper & Borderless Shell: Auto-loads your active Windows wallpaper (or embedded Windows 11 Bloom) with borderless fullscreen desktop mode.\n• Optional Cursor Auto-Hide Taskbar + Dynamic Pill + EmptyWorkingSet Trim: Toggle Auto-Hide via tray chevron (^), plus 1-click 2FA/OTP copy, Focus Timer, AI Quota Rings & Window Switcher (Alt+Q).\n• Automatic Old-Services RAM Shield + 4-page guide.pdf: Install.bat backs up & stops SysMain, WSearch, DiagTrack, DoSvc, Xbox services, Widgets, SearchHost, StartMenuExperienceHost, ShellExperienceHost & Edge Startup Boost; Uninstall.bat cleanly restores everything.\n\nReady to run out of the box: WRM-v1-Beta7-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta7-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
       "category": "Projects",
       "section": "projects",
@@ -36,8 +36,8 @@
         "Windows 11",
         "Rust",
         "Real Icons",
-        "Glass Dock",
-        "Auto-Hide",
+        "Start Menu",
+        "Quick Settings",
         "Service Shield",
         "Explorer Replacement",
         "Under 50 MB RAM",
@@ -47,22 +47,24 @@
       "featured": true,
       "featuredOrder": 2,
       "icon": "assets/apps/wrm/icon.png",
-      "banner": "assets/apps/wrm/banner.webp",
+      "banner": "assets/apps/wrm/shot-1.webp",
       "screenshots": [
-        "assets/apps/wrm/banner.webp"
+        "assets/apps/wrm/shot-1.webp",
+        "assets/apps/wrm/shot-2.webp",
+        "assets/apps/wrm/shot-3.webp"
       ],
-      "version": "1.0.0-beta.6",
-      "size": "6.0 MB",
+      "version": "1.0.0-beta.7",
+      "size": "6.1 MB",
       "releaseDate": "2026-12-29",
-      "whatsNew": "WRM v1 Beta 6: Replaced all placeholder letter badges with authentic 32×32 Windows icons extracted directly from system binaries/shortcuts (+ crisp Fluent SVG fallbacks), added real Windows 11 4-pane Start button, embedded Windows 11 Bloom wallpaper + live Windows wallpaper detection, and borderless fullscreen shell mode — staying well under 50 MB RAM.",
+      "whatsNew": "WRM v1 Beta 7: Complete Windows 11 Desktop, Taskbar, Centered Start Menu & Quick Settings redesign verified via live Windows screenshot & RAM test (~33.9 MB WorkingSet RAM) with real extracted Win32 icons and Windows 11 Bloom wallpaper.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
+        "Exact Windows 11 Layout: Clean Desktop (This PC, Recycle Bin, Files, Terminal), full-width frosted Taskbar, Windows 11 4-pane Start button, Search pill & SVG System Tray",
+        "Verified ~33.9 MB RAM on Windows (plus EmptyWorkingSet idle trim & lazy on-demand app memory)",
         "Authentic Native Icons: Extracts real 32×32 Win32 icons from explorer.exe, taskmgr.exe, notepad.exe, calc.exe, Desktop shortcuts & pinned dock apps",
-        "True Windows 11 Look: Embedded Windows 11 Bloom wallpaper + auto-syncs your Windows wallpaper + Windows 11 4-pane Start button + borderless shell",
+        "Windows 11 Centered Start Menu + Compact Quick Settings Flyout (Wi-Fi, Bluetooth, Night Light, Auto-Hide, Dark/Light, Service Shield, Volume, Brightness)",
         "Automatic Old-Services RAM Shield (Enable-Service-Shield.ps1 + Restore-Service-Shield.ps1) + 4-page guide.pdf",
-        "Floating Glass Islands + Cursor Auto-Hide Dock (reveals on bottom-edge hover, trims RAM with EmptyWorkingSet when hidden)",
-        "Dynamic Center Pill: 1-click 2FA/OTP copy, Focus Timer, Media Waveform, AI Quota Rings & Screen Clip",
         "Full Utility & Media Suite: Files, TaskMgr, Notepad, Calc & Timers, Notes, Settings (.cpl), Photo, Paint, Player + Window Switcher (Alt+Q)",
         "Bulletproof Safety: <1 MB Crash-Guard (--guard), Side-by-Side Safe Mode (--try), --restore & Ctrl+Alt+Shift+E",
         "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json"
@@ -73,11 +75,11 @@
       "platforms": [
         {
           "type": "windows",
-          "label": "WRM v1 Beta 6 (win64.zip)",
-          "filename": "WRM-v1-Beta6-win64.zip",
-          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta6-win64.zip",
-          "size": "6.0 MB",
-          "sha256": "754595aa6ad3249a18c1a25a5cb508b753cd80b799446daf0a594298abb6fb16",
+          "label": "WRM v1 Beta 7 (win64.zip)",
+          "filename": "WRM-v1-Beta7-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta7-win64.zip",
+          "size": "6.1 MB",
+          "sha256": "243441213c7fdbcebf6d88dccdf642bbb3907edee32b397f0e039ebae783e692",
           "assetName": null
         },
         {
