@@ -7,7 +7,7 @@
     "repo": "mustfaarish39-creator/mbuilderappstore",
     "publisher": "M Networks Global",
     "storeUrl": "https://mustfaarish39-creator.github.io/mbuilderappstore/",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-29"
   },
   "categories": [
     "All",
@@ -23,6 +23,63 @@
     "Upcoming"
   ],
   "apps": [
+    {
+      "id": "ma64t",
+      "name": "MA64T",
+      "tagline": "Dark-mode, mobile-first Bitcoin-style virtual SHA-256 coin mining & wallet simulator — virtual points only, no real money.",
+      "description": "MA64T (A M APPS PRODUCTION) is a dark-mode, mobile-first Bitcoin-style virtual coin mining and wallet simulator. Coins (CW) are closed-loop in-app virtual points only — they have no real-world money value, no deposits, and no withdrawals.\n\nUsers create a wallet, race each other to solve real SHA-256 proof-of-work puzzles on their device, seal blocks on a shared virtual chain, earn halving block rewards, join mining pools, and send coins peer-to-peer with Wallet IDs or QR codes.\n\nCore Coin Rules:\n• Hard cap: 21,000,000 CW (same supply model as Bitcoin)\n• Block reward: Starts at 50.0 CW, halving every 210,000 blocks (50 → 25 → 12.5 → … → 0)\n• Target block time: ~52.5 seconds, with automatic difficulty retargeting every 10-block window (clamped 0.5×–2×)\n• Stall protection: If no block is found, the target eases (doubles) every 150 seconds, up to 8 times\n• Cooldown: Minimum 45 seconds between paid claims per wallet\n• Display: Balances and rewards are shown to 1 decimal place (e.g., 0.0, 50.0)\n• Wallet ID: Unique 8-character alphanumeric code (e.g., CW98A21B)\n• Security: Every proof is re-hashed and verified on the server before a block is sealed or coins are credited. Balances can only change through verified server actions — never directly from the browser.\n\nBranding, Design & Extras:\n• Installable app: Includes a home-screen web app manifest and icons so users can install MA64T like an app.\n• Themes & sound: Settings dialog with 4 accent themes (Lime, Cyan, Matrix, Amber) and a sound mute toggle.\n• Block proof cards: Verify any mined block's SHA-256 proof in a popup, and export/share a block-sealed card image (download or WhatsApp).\n• Legal & ethics notice: Fixed top-left corner badge (© 2026 MA64T · Virtual only · Ethics) on every screen opening the full Terms & Conditions (version 2026-12-09), copyright for A M APPS PRODUCTION, creator ethics pledge (no selling, no pre-mine, no profit promises), and responsible-use rules.",
+      "developer": "A M APPS PRODUCTION",
+      "category": "Web Apps",
+      "status": "live",
+      "tags": [
+        "Crypto Simulator",
+        "SHA-256",
+        "Mining",
+        "Virtual Only",
+        "PWA",
+        "Dark Mode",
+        "Educational",
+        "Web App"
+      ],
+      "featured": true,
+      "featuredOrder": 4,
+      "icon": "assets/apps/ma64t/icon.png",
+      "banner": "assets/apps/ma64t/banner.webp",
+      "screenshots": [
+        "assets/apps/ma64t/shot-1.webp"
+      ],
+      "version": "1.0.0",
+      "size": "Web App",
+      "releaseDate": "2026-12-29",
+      "whatsNew": "Web app release featuring live SHA-256 CPU miner, mining pools, P2P Wallet ID/QR transfers, Block Explorer with tier badges, Hash Avalanche Lab, 4 accent themes (Lime, Cyan, Matrix, Amber), shareable proof cards, and server-verified balances.",
+      "releaseTag": null,
+      "downloads": 0,
+      "features": [
+        "Home (/) — Overview of MA64T, live network strip, feature highlights, and ethics pledge.",
+        "Sign in / Create wallet (/auth) — Email/password login and signup with saved Terms & Conditions & Ethics Declaration acceptance (version 2026-12-09).",
+        "CPU Miner (/mine) — Copyable Wallet ID & QR code, Start/Stop miner, spinning crypto-core synced to hashrate, live hex stream console, 60s sparkline, sound/chime & vibration alerts, and cooldown/network status.",
+        "Send (/send) — P2P transfers by 8-char Wallet ID or camera QR scanner, optional 40-char memo, instant validation, and transfer receipt.",
+        "History (/history) — Filterable Mined, Sent, and Received activity with timestamps, memos, block heights, and proof checker popup.",
+        "Mining Pools (/pools) — Create or join pools with equal 0.1-coin share splits among active members (pinged within 30s); finder keeps remainder.",
+        "Block Explorer (/explorer) — Live sealed blocks ledger, halving countdown, difficulty retarget meter, active miners radar, leaderboard with tier badges (Novice Hasher, Silicon Staker, Rig Master, Genesis Guardian), and friend challenge link.",
+        "Hash Avalanche Lab (/lab) — Side-by-side SHA-256 comparison tool that counts how many bits changed between two inputs.",
+        "Admin (/admin) — Role-gated admin console with network totals and searchable user list."
+      ],
+      "requirements": "Any modern mobile or desktop browser (installable as a PWA); internet connection for shared virtual chain",
+      "license": "Free (Virtual points only)",
+      "sourceUrl": "",
+      "platforms": [
+        {
+          "type": "web",
+          "label": "Open Web App",
+          "filename": "Web App",
+          "url": "https://coinwatt-m-productions-code-m64.lovable.app",
+          "size": "Web App",
+          "sha256": null,
+          "assetName": null
+        }
+      ]
+    },
     {
       "id": "ntnp",
       "name": "NTNP",
