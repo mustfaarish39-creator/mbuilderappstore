@@ -1142,7 +1142,7 @@ code {
   background: color-mix(in srgb, var(--surface) 95%, transparent);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -1152,10 +1152,11 @@ code {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--text-secondary);
   fill: currentColor;
+  white-space: nowrap;
 }
 
 .bottom-nav-item svg {

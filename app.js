@@ -143,6 +143,7 @@
       linux: "Linux",
       ios: "iOS",
       web: "Web App",
+      project: "Project",
       zip: "Archive",
     };
     return map[String(type || "").toLowerCase()] || "App";
@@ -274,7 +275,7 @@
       state.store = data.store || {};
       state.categories = Array.isArray(data.categories) && data.categories.length
         ? data.categories
-        : ["All", "Apps", "Games", "Tools", "Productivity", "AI & Media", "Utilities", "Web Apps"];
+        : ["All", "Apps", "Communication", "Games", "Tools", "Productivity", "AI & Media", "Utilities", "Web Apps", "Projects"];
       state.apps = Array.isArray(data.apps) ? data.apps : [];
       render();
 
@@ -385,7 +386,7 @@
                 type="button"
                 class="btn-install"
                 data-install-app="${escapeHtml(app.id)}"
-              >${plat.type === "web" ? "Open" : "Install"}</button>
+              >${plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install")}</button>
             </div>
           </article>
         `;
@@ -444,10 +445,21 @@
           ? "Top apps & downloads"
           : "All apps & downloads";
 
-    el.catalogCount.textContent = `Showing ${list.length} ${list.length === 1 ? "app" : "apps"}`;
+    el.catalogCount.textContent = state.activeCategory === "Projects"
+      ? `Showing ${list.length} ${list.length === 1 ? "project" : "projects"}`
+      : `Showing ${list.length} ${list.length === 1 ? "app" : "apps"}`;
 
     if (list.length === 0) {
       el.appsGrid.innerHTML = "";
+      const emptyTitle = el.emptyState.querySelector(".empty-title");
+      const emptyDesc = el.emptyState.querySelector(".empty-desc");
+      if (state.activeCategory === "Projects" && !state.search.trim()) {
+        if (emptyTitle) emptyTitle.textContent = "No projects published yet";
+        if (emptyDesc) emptyDesc.textContent = "Source code, prototypes, and builds from M Networks Global will appear here.";
+      } else {
+        if (emptyTitle) emptyTitle.textContent = "No matching apps found";
+        if (emptyDesc) emptyDesc.textContent = "Try another search term or clear your category filter.";
+      }
       el.emptyState.hidden = false;
     } else {
       el.emptyState.hidden = true;
@@ -455,6 +467,7 @@
         .map((app) => {
           const plat = primaryPlatform(app);
           const uniquePlatforms = [...new Set((app.platforms || []).map((p) => platformShortLabel(p.type)))];
+          const actionLabel = plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install");
           return `
             <article class="app-card" data-open-app="${escapeHtml(app.id)}">
               <div class="app-card-top">
@@ -475,7 +488,7 @@
                   type="button"
                   class="btn-install"
                   data-install-app="${escapeHtml(app.id)}"
-                >${plat.type === "web" ? "Open" : "Install"}</button>
+                >${actionLabel}</button>
               </div>
             </article>
           `;
@@ -529,7 +542,7 @@
       return;
     }
 
-    if (platform.type === "web") {
+    if (platform.type === "web" || platform.type === "project") {
       window.open(url, "_blank", "noopener,noreferrer");
       return;
     }
@@ -563,9 +576,11 @@
     const shareUrl = `${location.origin}${location.pathname}#app/${encodeURIComponent(app.id)}`;
     const primaryLabel = activePlat.isStorePwa
       ? "Install Store App"
-      : activePlat.type === "web"
-        ? `Open ${activePlat.label || "Web App"}`
-        : `Download ${activePlat.label || platformShortLabel(activePlat.type)}`;
+      : activePlat.type === "project"
+        ? (activePlat.label || "View Project")
+        : activePlat.type === "web"
+          ? `Open ${activePlat.label || "Web App"}`
+          : `Download ${activePlat.label || platformShortLabel(activePlat.type)}`;
 
     el.appModalBody.innerHTML = `
       <div class="detail-header">
@@ -847,7 +862,7 @@
       if (!btn) return;
       const cat = btn.dataset.cat;
       state.activeCategory = cat;
-      state.activeTab = cat === "All" ? "all" : state.categories.includes(cat) && ["Games", "Tools", "Web Apps"].includes(cat) ? cat : "all";
+      state.activeTab = cat === "All" ? "all" : state.categories.includes(cat) && ["Games", "Tools", "Web Apps", "Projects"].includes(cat) ? cat : "all";
       render();
     });
 

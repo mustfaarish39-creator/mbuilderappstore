@@ -141,7 +141,7 @@ def main() -> int:
     parser.add_argument("--name", help="Display name of the app")
     parser.add_argument("--tagline", help="Short one-line tagline")
     parser.add_argument("--description", help="Full app description")
-    parser.add_argument("--category", default="Apps", help="Category (Apps, Games, Tools, Productivity, AI & Media, Utilities, Web Apps)")
+    parser.add_argument("--category", default="Apps", help="Category (Apps, Communication, Games, Tools, Productivity, AI & Media, Utilities, Web Apps, Projects)")
     parser.add_argument("--developer", default="M Networks Global", help="Developer/publisher name")
     parser.add_argument("--version", default="1.0.0", help="App version string")
     parser.add_argument("--whats-new", default="Initial release on M APP BUILDER STORE.", help="Release notes / changelog")
@@ -149,7 +149,8 @@ def main() -> int:
     parser.add_argument("--download-url", help="Direct external download link (e.g. APK link hosted elsewhere)")
     parser.add_argument("--size", help="Optional display size when using --download-url (e.g. '18.4 MB')")
     parser.add_argument("--web-url", help="Live URL for a Web App listing")
-    parser.add_argument("--platform", help="Override platform type (android, windows, macos, linux, web, zip)")
+    parser.add_argument("--project-url", help="URL for a Project listing (repo, demo, docs, or release page)")
+    parser.add_argument("--platform", help="Override platform type (android, windows, macos, linux, web, project, zip)")
     parser.add_argument("--platform-label", help="Override platform button label")
     parser.add_argument("--icon", help="Path or URL to square app icon image")
     parser.add_argument("--banner", help="Path or URL to 16:9 featured banner image")
@@ -279,6 +280,18 @@ def main() -> int:
             "sha256": None,
             "assetName": None,
         }
+    elif args.project_url:
+        new_platform = {
+            "type": "project",
+            "label": args.platform_label or "View Project",
+            "filename": "Project",
+            "url": args.project_url,
+            "size": args.size or "Project",
+            "sha256": None,
+            "assetName": None,
+        }
+        if args.category == "Apps" and not existing:
+            args.category = "Projects"
 
     icon_rel = resolve_image(args.icon, "icon") if args.icon else (existing.get("icon") if existing else "assets/logo-512.png")
     banner_rel = resolve_image(args.banner, "banner") if args.banner else (existing.get("banner") if existing else None)
