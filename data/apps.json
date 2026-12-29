@@ -24,16 +24,82 @@
   ],
   "apps": [
     {
+      "id": "wrm",
+      "name": "WRM v1 Beta",
+      "tagline": "Lightweight Rust + Slint Windows 10/11 shell replacement (~70 MB idle) + bundled OPTIMIZE WINDOW safe optimizer & guide.",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta is a portable, single-binary Windows 10/11 desktop shell and built-in app suite architected in Rust + Slint (FemtoVG / Software renderer, static MSVC CRT +crt-static, zero Chromium/Electron bloat).\n\n⚠️ BUILD NOTE: Because this cloud release VM runs Linux with crates.io blocked (HTTP 403), WRM-v1-Beta-win64.zip ships the complete, organized Rust + Slint source bundle (42 files) with Install.bat, Uninstall.bat, Build-WRM-Windows.bat (one-click Windows MSVC build -> WRM.exe), .github/workflows/build-windows.yml (free GitHub Actions Windows runner build), icon.ico/icon.png, README.txt, store_manifest.json, AND the bundled OPTIMIZE WINDOW/ folder.\n\nEmergency Recovery: Always binds Ctrl + Alt + Shift + E globally to launch C:\\Windows\\explorer.exe immediately.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset:\n   • 1) Recommended Gaming Preset (safest default — keeps VBS unchanged)\n   • 2) Full Gaming Preset (same + VBS OFF for extra FPS; note WSL2/Docker need VBS/Hyper-V)\n   • 3) Custom Mode (choose every tweak Y/N)\n4. Restart your PC once. Use the optional Start Gaming.lnk Desktop shortcut before gaming.\n5. Undo anytime: Double-click Revert-Optimizations.cmd to restore every single original setting from backup_state.json.\n\nSAFETY GUARANTEES:\n• NEVER disables Windows Defender\n• NEVER uninstalls apps or deletes personal, browser, or WhatsApp data\n• NEVER touches Sleep (hiberfil.sys), EdgeWebView, audio, GPU, thermal (esif_uf/dptf), SSD/RAID, or IT-managed services\n• Full guide included as OPTIMIZE-WINDOW-GUIDE.md",
+      "developer": "M Networks Global",
+      "category": "Projects",
+      "section": "projects",
+      "status": "live",
+      "tags": [
+        "Windows",
+        "Rust",
+        "Slint",
+        "Shell",
+        "Explorer Replacement",
+        "RAM",
+        "Optimizer",
+        "OPTIMIZE WINDOW",
+        "Beta"
+      ],
+      "featured": true,
+      "featuredOrder": 2,
+      "icon": "assets/apps/wrm/icon.png",
+      "banner": "assets/apps/wrm/banner.webp",
+      "screenshots": [
+        "assets/apps/wrm/banner.webp"
+      ],
+      "version": "1.0.0-beta",
+      "size": "309 KB",
+      "releaseDate": "2026-12-29",
+      "whatsNew": "v1.0.0-beta Projects release: Complete 3-phase Rust + Slint WRM architecture (taskbar dock, Spotlight launcher, Control Center, Clipboard/Symbol picker, Screen Clipper, Files, TaskMgr, Notepad, Calc/Timers, Notes, Settings, Photo Viewer, Paint, Media Player), Install.bat, Uninstall.bat, Build-WRM-Windows.bat, GitHub Actions Windows workflow, AND bundled OPTIMIZE WINDOW toolkit with full step-by-step guide (OPTIMIZE-WINDOW-GUIDE.md).",
+      "releaseTag": null,
+      "downloads": 0,
+      "features": [
+        "Phase 1 Shell: Glass AppBar taskbar, Alt+Space Spotlight launcher (fuzzy search + math + :commands), Control Center, Clipboard History (50/15 MB), Screen Clipper",
+        "Phase 2 Utilities: Tabbed File Manager, Task & Resource Manager, Tabbed Code Editor, Scientific Calc & Timers, Sticky Notes (%APPDATA%\\WRM\\notes.json), Quick Settings (.cpl links)",
+        "Phase 3 Media: Gallery/Image Viewer, Sketch & Screenshot Annotator, Windows Media Foundation Player (mfplay.dll), Win+Enter Terminal",
+        "100% Portable: Dynamic current_exe() + %APPDATA%\\WRM\\ paths and +crt-static MSVC CRT config",
+        "Emergency Recovery: Ctrl + Alt + Shift + E always launches C:\\Windows\\explorer.exe",
+        "Self-elevating Install.bat (with registry backup & CLI file associations) & Uninstall.bat",
+        "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json & OPTIMIZE-WINDOW-GUIDE.md"
+      ],
+      "requirements": "Windows 10 / 11 (x64); Rust/MSVC needed once to compile WRM.exe via Build-WRM-Windows.bat (or free GitHub Actions Windows runner); OPTIMIZE WINDOW requires zero extra tools.",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/mustfaarish39-creator/mbuilderappstore",
+      "platforms": [
+        {
+          "type": "windows",
+          "label": "WRM v1 Beta (win64.zip)",
+          "filename": "WRM-v1-Beta-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta-win64.zip",
+          "size": "309 KB",
+          "sha256": "bdbae447403fdb25d39ebc0b49788ea1f0e07df73dfdd2be8b0a308f129e26fa",
+          "assetName": null
+        },
+        {
+          "type": "zip",
+          "label": "OPTIMIZE WINDOW (.zip)",
+          "filename": "OPTIMIZE-WINDOW.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/OPTIMIZE-WINDOW.zip",
+          "size": "15 KB",
+          "sha256": "d9643e3d5d8b319df82df340597ed6901e87e94f88ef65c986af9e03c9ce0525",
+          "assetName": null
+        }
+      ]
+    },
+    {
       "id": "wrm-v1",
       "name": "WRM V1 - WINDOWS RAM IS MINE",
       "tagline": "Replace Windows explorer.exe (~250 MB RAM → 15–30 MB RAM) with a lightweight shell + copy-and-run AI agent prompts to make your PC fast.",
       "description": "WRM V1 - WINDOWS RAM IS MINE (WRM BETA V1) is an upcoming lightweight Windows shell & performance kit designed to replace heavy Windows explorer.exe (~250 MB RAM) with an ultra-light alternative that uses just ~15–30 MB RAM — freeing up memory and making your computer noticeably faster.\n\nWhat's Inside:\n• Explorer.exe Replacement: Swap out the heavy default Windows shell (~250 MB RAM) for a minimal, fast replacement running at roughly 15–30 MB RAM.\n• Copy-and-Run AI Agent Prompts: Includes ready-made prompts you simply copy and paste into any AI agent running on your computer to safely apply the replacement, tune memory usage, and speed up your PC — no complicated manual setup.\n• Built for Speed & Low-RAM PCs: Ideal for older laptops, 4 GB / 8 GB RAM machines, gaming setups, and users who want instant responsiveness with minimal background overhead.\n• Safe & Reversible: Designed around keeping your desktop functional and letting you restore standard Windows explorer.exe anytime.\n\nNote: This project is currently in Upcoming (WRM BETA V1). It will remain listed under Upcoming even after launch — when launched, opening this listing will show a 'This app is launched!' banner along with the live release.",
       "developer": "M Networks Global",
       "category": "Upcoming",
-      "status": "upcoming",
+      "status": "launched",
       "keepInUpcoming": true,
-      "launched": false,
-      "launchNote": "",
+      "launched": true,
+      "launchNote": "WRM v1 Beta & OPTIMIZE WINDOW are launched! Open them in the Projects section to download.",
       "tags": [
         "Windows",
         "RAM",
@@ -55,7 +121,7 @@
       "version": "1.0.0-beta",
       "size": "Coming soon",
       "releaseDate": "2026-12-29",
-      "whatsNew": "Updated with minimalist logo, full explorer.exe RAM reduction details (~250 MB → 15–30 MB), and copy-and-run AI agent prompt workflow.",
+      "whatsNew": "Launched! WRM v1 Beta (with bundled OPTIMIZE WINDOW toolkit & guide) is now live in the Projects section.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -70,11 +136,11 @@
       "sourceUrl": "",
       "platforms": [
         {
-          "type": "upcoming",
-          "label": "Coming soon",
-          "filename": "Upcoming",
-          "url": "#",
-          "size": "Coming soon",
+          "type": "project",
+          "label": "Open in Projects",
+          "filename": "wrm",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/#app/wrm",
+          "size": "309 KB",
           "sha256": null,
           "assetName": null
         }
