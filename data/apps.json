@@ -25,9 +25,9 @@
   "apps": [
     {
       "id": "wrm",
-      "name": "WRM v1 Beta 2",
-      "tagline": "Lightweight Rust + Slint Windows 10/11 shell replacement (~70 MB idle) + bundled OPTIMIZE WINDOW safe optimizer & guide.",
-      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta is a portable, single-binary Windows 10/11 desktop shell and built-in app suite architected in Rust + Slint (FemtoVG / Software renderer, static MSVC CRT +crt-static, zero Chromium/Electron bloat).\n\nReady to run out of the box: WRM-v1-Beta-win64.zip includes the prebuilt WRM.exe (8.7 MB), Install.bat, Uninstall.bat, README.txt, icon.ico, and the bundled OPTIMIZE WINDOW/ toolkit.\n\nEmergency Recovery: Always binds Ctrl + Alt + Shift + E globally to launch C:\\Windows\\explorer.exe immediately.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
+      "name": "WRM v1 Beta 3",
+      "tagline": "Floating Glass Islands + Cursor Auto-Hide Dock + Dynamic Center Pill + Lazy On-Demand RAM + Crash-Guard + OPTIMIZE WINDOW.",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.3 is a clean-room Floating Glass Islands & Dynamic Center Pill Windows 10/11 desktop shell and built-in app suite architected in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron bloat).\n\nWhat makes Beta 3 faster & smarter:\n• Cursor Auto-Hide Floating Glass Dock: 3 translucent glass islands (Apps Dock, Dynamic Center Pill, Tray & Switcher) hide automatically out of sight until you move your cursor to the bottom edge (or click 'Pin' to keep visible).\n• Wallpaper-Adaptive Colors: Automatically extracts a harmonious accent tint from your wallpaper (sampled at 24x24 & freed immediately) to style the glass islands.\n• Dynamic Center Pill: 1-click 2FA/OTP verification code copy, live Focus Countdown Timer, Media Audio Waveform, AI Plan Quota Rings (Claude/Codex/AI), & Screen Clip launch.\n• Lazy On-Demand RAM + Idle WorkingSet Trim: Zero eager sysinfo process polling at idle (GlobalMemoryStatusEx/GetSystemTimes); Files, TaskMgr, Photo, and Launcher allocate only when opened and free models + call EmptyWorkingSet when closed or hidden.\n• Live Window Switcher (Alt+Q / Ctrl+Alt+Tab / Dock Switch): Browse, focus, or close open Windows apps cleanly.\n• Crash-Guard Safety (--guard / --try / --restore): Tiny <1 MB companion watchdog restores explorer.exe automatically if WRM exits unexpectedly, plus --try safe side-by-side preview and Ctrl+Alt+Shift+E emergency recovery.\n\nReady to run out of the box: WRM-v1-Beta3-win64.zip includes the prebuilt WRM.exe, Install.bat, Uninstall.bat, README.txt, icon.ico, and the bundled OPTIMIZE WINDOW/ toolkit.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta3-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
       "category": "Projects",
       "section": "projects",
@@ -35,11 +35,11 @@
       "tags": [
         "Windows",
         "Rust",
-        "Slint",
-        "Shell",
+        "Glass Dock",
+        "Auto-Hide",
+        "Dynamic Pill",
         "Explorer Replacement",
-        "RAM",
-        "Optimizer",
+        "Low RAM",
         "OPTIMIZE WINDOW",
         "Beta"
       ],
@@ -50,32 +50,33 @@
       "screenshots": [
         "assets/apps/wrm/banner.webp"
       ],
-      "version": "1.0.0-beta.2",
-      "size": "5.8 MB",
+      "version": "1.0.0-beta.3",
+      "size": "5.6 MB",
       "releaseDate": "2026-12-29",
-      "whatsNew": "WRM v1 Beta 2: Windows 11-style desktop surface with built-in Bloom gradient + custom Wallpaper picker & reset, colorful visible app icons for all 11 integrated apps (zero blank/black boxes), and + Add App to Dock to pin any .exe/.lnk right onto your taskbar!",
+      "whatsNew": "WRM v1 Beta 3: Added Smooth-inspired Floating Glass Islands Dock with cursor-triggered Auto-Hide, Wallpaper-Adaptive Accent Palette, Dynamic Center Pill (1-click OTP copy, Focus Timer, AI Quota Rings, Audio Waveform), Live Window Switcher (Alt+Q), On-Demand Lazy RAM + WorkingSet idle trimming, and <1 MB Crash-Guard (--guard / --try / --restore) while preserving all 12 desktop shortcuts & built-in tools.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
-        "Phase 1 Shell: Glass AppBar taskbar, Alt+Space Spotlight launcher (fuzzy search + math + :commands), Control Center, Clipboard History (50/15 MB), Screen Clipper",
-        "Phase 2 Utilities: Tabbed File Manager, Task & Resource Manager, Tabbed Code Editor, Scientific Calc & Timers, Sticky Notes (%APPDATA%\\WRM\\notes.json), Quick Settings (.cpl links)",
-        "Phase 3 Media: Gallery/Image Viewer, Sketch & Screenshot Annotator, Windows Media Foundation Player (mfplay.dll), Win+Enter Terminal",
-        "100% Portable: Dynamic current_exe() + %APPDATA%\\WRM\\ paths and +crt-static MSVC CRT config",
-        "Emergency Recovery: Ctrl + Alt + Shift + E always launches C:\\Windows\\explorer.exe",
-        "Self-elevating Install.bat (with registry backup & CLI file associations) & Uninstall.bat",
-        "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json & OPTIMIZE-WINDOW-GUIDE.md"
+        "Floating Glass Islands + Cursor Auto-Hide Dock (reveals on bottom-edge hover, trims RAM when hidden)",
+        "Wallpaper-Adaptive Accent Extraction + Built-in Bloom & Custom Wallpaper Picker",
+        "Dynamic Center Pill: 1-click 2FA/OTP copy, Focus Timer, Media Waveform, AI Quota Rings & Screen Clip",
+        "Lazy On-Demand App Memory: Files, TaskMgr, Photo & Switcher free models and call EmptyWorkingSet on close",
+        "Live Window Switcher (Alt+Q / Ctrl+Alt+Tab), + Add Dock App pinning & Alt+Space Spotlight Launcher",
+        "Full Utility & Media Suite: Files, TaskMgr, Notepad, Calc & Timers, Notes, Settings (.cpl), Photo, Paint, Player",
+        "Bulletproof Safety: <1 MB Crash-Guard (--guard), Side-by-Side Safe Mode (--try), --restore & Ctrl+Alt+Shift+E",
+        "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json"
       ],
       "requirements": "Windows 10 / 11 (x64); zero developer tools needed — prebuilt WRM.exe (+crt-static) included.",
       "license": "MIT",
-      "sourceUrl": "https://github.com/mustfaarish39-creator/mbuilderappstore",
+      "sourceUrl": "https://github.com/mustfaarish39-creator/wrm-v1-beta",
       "platforms": [
         {
           "type": "windows",
-          "label": "WRM v1 Beta 2 (win64.zip)",
-          "filename": "WRM-v1-Beta2-win64.zip",
-          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta2-win64.zip",
-          "size": "5.8 MB",
-          "sha256": "765e7daf584672448e85ced7729348ab92fdb194523a7ece482398aa4343865e",
+          "label": "WRM v1 Beta 3 (win64.zip)",
+          "filename": "WRM-v1-Beta3-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta3-win64.zip",
+          "size": "5.6 MB",
+          "sha256": "15c8ec590d6b73ea1a81510b0df13810fad2fcbbc2455e08621a6798e1d4bd6a",
           "assetName": null
         },
         {
