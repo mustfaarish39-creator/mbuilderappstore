@@ -7,7 +7,7 @@
     "repo": "mustfaarish39-creator/mbuilderappstore",
     "publisher": "M Networks Global",
     "storeUrl": "https://mustfaarish39-creator.github.io/mbuilderappstore/",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-30"
   },
   "categories": [
     "All",
@@ -25,9 +25,9 @@
   "apps": [
     {
       "id": "wrm",
-      "name": "WRM v1 Beta 7",
-      "tagline": "Looks Like Windows 11 (~33.9 MB RAM Verified): Authentic Icons, Bloom Wallpaper, Centered Start Menu, Quick Settings & Service RAM Shield.",
-      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.7 is a clean-room Windows 11 desktop shell and built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron bloat) verified running at ~33.9 MB RAM on Windows.\n\nWhat's New in Beta 7:\n• Authentic Windows 11 Visual Fidelity: Clean Windows 11 Desktop (This PC, Recycle Bin, Files, Terminal, Settings + your real Desktop shortcuts), full-width frosted Acrylic Taskbar with Windows 11 4-pane Start button, rounded Search bar, Task View Switcher, and clean System Tray SVGs (Wi-Fi, Volume, Battery, Clock/Date).\n• Authentic Windows 11 Centered Start Menu & Quick Settings: Pinned 6×2 grid of real Windows icons extracted directly from explorer.exe, taskmgr.exe, notepad.exe, calc.exe, mspaint.exe, control.exe, powershell.exe & imageres.dll, plus inline math/search and compact Quick Settings flyout.\n• Real Windows 11 Bloom Wallpaper & Borderless Shell: Auto-loads your active Windows wallpaper (or embedded Windows 11 Bloom) with borderless fullscreen desktop mode.\n• Optional Cursor Auto-Hide Taskbar + Dynamic Pill + EmptyWorkingSet Trim: Toggle Auto-Hide via tray chevron (^), plus 1-click 2FA/OTP copy, Focus Timer, AI Quota Rings & Window Switcher (Alt+Q).\n• Automatic Old-Services RAM Shield + 4-page guide.pdf: Install.bat backs up & stops SysMain, WSearch, DiagTrack, DoSvc, Xbox services, Widgets, SearchHost, StartMenuExperienceHost, ShellExperienceHost & Edge Startup Boost; Uninstall.bat cleanly restores everything.\n\nReady to run out of the box: WRM-v1-Beta7-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta7-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
+      "name": "WRM v1 Beta 8",
+      "tagline": "Authentic Windows 11 Shell Under 50 MB RAM (~25.3 MB active / 35.9 MB private): ALL Icons Visible, Zero GPU Bloat, Start Menu & Service RAM Shield.",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.8 is a clean-room Windows 11 desktop shell and built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron/OpenGL bloat) verified running strictly under 50 MB RAM on default Windows 10/11 PCs (~25.32 MB active working set, 35.95 MB OS peak private memory, 49.38 MB OS peak working set — no environment variables needed).\n\nWhat's New in Beta 8:\n• Under 50 MB RAM Fixed on Real PCs: Removed FemtoVG/OpenGL GPU driver DLLs so WRM runs natively in ultra-light CPU software compositing everywhere (dropping real Windows Task Manager RAM from ~200 MB down to ~25–36 MB), plus capped decoded desktop wallpaper bitmaps to 1280×720 (~3.6 MB max even on 4K monitors).\n• ALL Desktop & Taskbar Icons Visible: Shows all 14 built-in WRM & Windows icons (This PC, Recycle Bin, Files, TaskMgr, Notepad, Calc, Notes, Photo, Paint, Player, Terminal, Wallpaper, Settings, Explorer) across Desktop & Taskbar, PLUS up to 14 real User & Public Desktop shortcuts with native 32×32 Win32 extracted HICON bitmaps.\n• Authentic Windows 11 Visual Fidelity: Windows 11 Bloom wallpaper, full-width frosted Acrylic Taskbar with 4-pane Start button, rounded Search pill, Task View Switcher, centered Start Menu, compact Quick Settings flyout, and clean SVG System Tray.\n• Optional Cursor Auto-Hide Taskbar + Dynamic Pill + EmptyWorkingSet Trim: Toggle Auto-Hide via tray chevron (^), plus 1-click 2FA/OTP copy, Focus Timer, AI Quota Rings & Window Switcher (Alt+Q).\n• Automatic Old-Services RAM Shield + 4-page guide.pdf: Install.bat backs up & stops SysMain, WSearch, DiagTrack, DoSvc, Xbox services, Widgets, SearchHost, StartMenuExperienceHost, ShellExperienceHost & Edge Startup Boost; Uninstall.bat cleanly restores everything.\n\nReady to run out of the box: WRM-v1-Beta8-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta8-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
       "category": "Projects",
       "section": "projects",
@@ -53,16 +53,16 @@
         "assets/apps/wrm/shot-2.webp",
         "assets/apps/wrm/shot-3.webp"
       ],
-      "version": "1.0.0-beta.7",
-      "size": "6.1 MB",
-      "releaseDate": "2026-12-29",
-      "whatsNew": "WRM v1 Beta 7: Complete Windows 11 Desktop, Taskbar, Centered Start Menu & Quick Settings redesign verified via live Windows screenshot & RAM test (~33.9 MB WorkingSet RAM) with real extracted Win32 icons and Windows 11 Bloom wallpaper.",
+      "version": "1.0.0-beta.8",
+      "size": "5.8 MB",
+      "releaseDate": "2026-12-30",
+      "whatsNew": "WRM v1 Beta 8: Eliminated OpenGL/FemtoVG driver memory bloat (~200 MB -> ~25.3 MB active / 35.95 MB peak private RAM with default WRM.exe), capped wallpaper memory to 1280x720, and displayed all 14 built-in icons + User & Public Desktop shortcuts with real Win32 HICONs.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
-        "Exact Windows 11 Layout: Clean Desktop (This PC, Recycle Bin, Files, Terminal), full-width frosted Taskbar, Windows 11 4-pane Start button, Search pill & SVG System Tray",
-        "Verified ~33.9 MB RAM on Windows (plus EmptyWorkingSet idle trim & lazy on-demand app memory)",
-        "Authentic Native Icons: Extracts real 32×32 Win32 icons from explorer.exe, taskmgr.exe, notepad.exe, calc.exe, Desktop shortcuts & pinned dock apps",
+        "Strictly Under 50 MB RAM by Default: Zero-GPU CPU software compositing (~25.32 MB active, 35.95 MB OS peak private, 49.38 MB OS peak working set) + 1280×720 wallpaper cap",
+        "ALL Icons Visible: All 14 built-in utilities + up to 14 real User & Public Desktop shortcuts with authentic 32×32 extracted Win32 HICON bitmaps",
+        "Exact Windows 11 Layout: Clean Desktop, full-width frosted Taskbar, Windows 11 4-pane Start button, Search pill & SVG System Tray",
         "Windows 11 Centered Start Menu + Compact Quick Settings Flyout (Wi-Fi, Bluetooth, Night Light, Auto-Hide, Dark/Light, Service Shield, Volume, Brightness)",
         "Automatic Old-Services RAM Shield (Enable-Service-Shield.ps1 + Restore-Service-Shield.ps1) + 4-page guide.pdf",
         "Full Utility & Media Suite: Files, TaskMgr, Notepad, Calc & Timers, Notes, Settings (.cpl), Photo, Paint, Player + Window Switcher (Alt+Q)",
@@ -75,11 +75,11 @@
       "platforms": [
         {
           "type": "windows",
-          "label": "WRM v1 Beta 7 (win64.zip)",
-          "filename": "WRM-v1-Beta7-win64.zip",
-          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta7-win64.zip",
-          "size": "6.1 MB",
-          "sha256": "243441213c7fdbcebf6d88dccdf642bbb3907edee32b397f0e039ebae783e692",
+          "label": "WRM v1 Beta 8 (win64.zip)",
+          "filename": "WRM-v1-Beta8-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta8-win64.zip",
+          "size": "5.8 MB",
+          "sha256": "4b230cb583e39d3676d546262e061592faa715ea7bb0b946b6263e7869a9cbbb",
           "assetName": null
         },
         {
