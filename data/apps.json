@@ -25,9 +25,9 @@
   "apps": [
     {
       "id": "wrm",
-      "name": "WRM v1 Beta 12",
-      "tagline": "Authentic Windows 11 Dark Mica Shell & All-in-One App Suite Under 50 MB RAM (25.5 MB pre-trim / 40.6 MB OS peak private): Zero Neon, 16 Component Screenshots & 48×48 Sharp Icons.",
-      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.12 is a clean-room Windows 11 desktop shell and complete built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron/OpenGL bloat) verified running strictly under 50 MB RAM on real Windows 10/11 (25.49 MB pre-trim active startup, 0.10 MB post-trim working set, 40.58 MB OS peak private across all 16 components — no environment variables needed).\n\nWhat's New in Beta 12 (All 16 Components Polished & Screenshotted):\n• Zero-Neon Windows 11 Dark Mica Everywhere: Polished not only Desktop, Start Menu, All apps, and Quick Settings, but also Dynamic Live Pill, Clipboard History, Task View / Alt+Q Window Switcher, Files, Task Manager, Notepad, Calculator, Sticky Notes, Settings Hub, Gallery/Photo, Paint Annotator, and Media Player with calm #242424 Dark Mica & #0067c0 / #76b9ed Fluent tokens.\n• Live Gallery Updated with All 16 Component Screenshots: Browse Desktop, Start Menu, All apps, Quick Settings, Live Pill, Clipboard, Alt+Q Switcher, Files, TaskMgr, Notepad, Calc, Notes, Settings, Photo, Paint, and Media Player right inside this store listing.\n• Clean Windows 11 Desktop & Balanced Taskbar: This PC, Recycle Bin, Files + real User/Public Desktop shortcuts (crisp 48×48 icons across 3 columns), centered Acrylic taskbar, active RAM chip, and live running app pills.\n• Real 3rd-Party Icon Extraction: Native 48×48 PrivateExtractIconsW + IShellItemImageFactory + IShellLinkW + .url + shell:AppsFolder + Lanczos3 downscale.\n• 100% Reversible Old-Services RAM Shield + OPTIMIZE WINDOW + 4-page guide.pdf.\n\nReady to run out of the box: WRM-v1-Beta12-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta12-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
+      "name": "WRM v1 Beta 13",
+      "tagline": "Authentic Windows 11 Dark Mica Shell Under 50 MB RAM (25.5 MB active / 40.7 MB peak private): Keeps Same Native Windows 11 Shortcuts + 16 Component Screenshots.",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.13 is a clean-room Windows 11 desktop shell and complete built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron/OpenGL bloat) verified running strictly under 50 MB RAM on real Windows 10/11 (25.51 MB pre-trim active startup, 0.10 MB post-trim working set, 40.67 MB OS peak private across all 16 components — no environment variables needed).\n\nWhat's New in Beta 13 — Same Native Windows 11 Shortcuts Preserved:\n• Every replaced Windows feature keeps its exact native shortcut:\n  - Win tap / Ctrl+Esc -> Start Menu\n  - Win+S / Win+Q / Win+R / Alt+Space -> Search & Command Bar\n  - Win+E -> File Explorer | Ctrl+Shift+Esc -> Task Manager | Win+I -> Settings\n  - Win+A / Win+X -> Quick Settings Flyout | Win+N / Win+W -> Live Pill / Notifications\n  - Win+V -> Clipboard History | Win+. / Win+; -> Symbol & Emoji Picker\n  - Win+Shift+S / PrintScreen -> Screen Clipper | Win+Tab / Ctrl+Alt+Tab / Alt+Q -> Switcher\n  - Win+D / Win+M -> Show Desktop / Minimize All | Win+B / Win+T -> Reveal Taskbar\n  - Win+Enter -> Terminal | Esc -> Dismiss Active Overlay | Ctrl+Alt+Shift+E -> Emergency Explorer.exe\n• Zero-Neon Windows 11 Dark Mica Everywhere: Polished all 16 components (Desktop, Start Menu, All apps, Quick Settings, Live Pill, Clipboard, Alt+Q Switcher, Files, TaskMgr, Notepad, Calc, Notes, Settings, Photo, Paint, Media Player) with live CI screenshots in the store gallery.\n• 100% Reversible Old-Services RAM Shield + OPTIMIZE WINDOW + 4-page guide.pdf.\n\nReady to run out of the box: WRM-v1-Beta13-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta13-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
       "category": "Projects",
       "section": "projects",
@@ -67,21 +67,21 @@
         "assets/apps/wrm/shot-15.webp",
         "assets/apps/wrm/shot-16.webp"
       ],
-      "version": "1.0.0-beta.12",
+      "version": "1.0.0-beta.13",
       "size": "5.9 MB",
       "releaseDate": "2026-12-30",
-      "whatsNew": "WRM v1 Beta 12: Polished every shell overlay and built-in utility (Live Pill, Clipboard, Alt+Q Switcher, Files, TaskMgr, Notepad, Calc, Notes, Settings, Photo, Paint, Player) to calm Windows 11 Dark Mica (#242424, zero neon) and updated the store gallery with live CI screenshots of all 16 components (25.49 MB startup / 40.58 MB peak private RAM).",
+      "whatsNew": "WRM v1 Beta 13: Preserved exact native Windows 11 shortcuts for every replaced feature (Win tap / Ctrl+Esc Start, Win+S/Q/R Search, Win+A/X Quick Settings, Win+N/W Live Pill, Win+D/M Show Desktop, Win+B/T Taskbar, Win+Shift+S Screen Clip, Win+Tab Task View, Win+./; Symbols, Esc dismiss) while keeping all 16 Dark Mica component screenshots & <50 MB RAM (25.51 MB active / 40.67 MB peak private).",
       "releaseTag": null,
       "downloads": 0,
       "features": [
-        "Authentic Windows 11 Dark Mica UI (Zero Neon): Neutral #242424 Mica flyouts, #202020 Acrylic taskbar, WinUI 3 buttons, circular slider thumbs & clean Desktop",
-        "Razor-Sharp 48×48 Desktop Icons (Zero Blur): Native 48×48 PrivateExtractIconsW + IShellItemImageFactory + Lanczos3 downscale (1:1 on Desktop, 2:1 on Taskbar)",
-        "Strictly Under 50 MB RAM by Default: ~25.52 MB pre-trim startup, ~16 MB active idle, 0.10 MB post-trim working set, 40.62 MB OS peak private + 1280×720 wallpaper cap",
-        "Real 3rd-Party App Icons Everywhere: IShellItemImageFactory + IShellLinkW + .url + shell:AppsFolder for Win32, Desktop, Start Menu Row 3 + 'All apps >', Search, Alt+Q Switcher & live Taskbar",
-        "Windows 11 Centered Start Menu (2×2 Recommended + User Avatar) + 3×2 Fluent Quick Settings Flyout",
+        "Same Native Windows 11 Shortcuts Kept Everywhere: Win tap / Ctrl+Esc (Start), Win+S/Q/R (Search), Win+E (Files), Win+I (Settings), Win+A/X (Quick Settings), Win+N/W (Live Pill), Win+V & Win+./; (Clipboard & Symbols), Win+Tab/Alt+Q (Task View), Win+D/M (Show Desktop), Win+Shift+S/PrtSc (Screen Clip), Ctrl+Shift+Esc (TaskMgr), Esc (Dismiss)",
+        "Authentic Windows 11 Dark Mica Across All 16 Components (Zero Neon): Calm #242424 Mica flyouts, #202020 Acrylic taskbar, WinUI 3 buttons & all 16 live screenshots",
+        "Razor-Sharp 48×48 Desktop Icons (Zero Blur) + Real 3rd-Party Icon Extraction (Win32, .lnk, .url & UWP)",
+        "Strictly Under 50 MB RAM by Default: 25.51 MB pre-trim startup, 0.10 MB post-trim working set, 40.67 MB OS peak private",
         "Automatic Old-Services RAM Shield (Enable-Service-Shield.ps1 + Restore-Service-Shield.ps1) + 4-page guide.pdf",
-        "Full Utility & Media Suite: Files, TaskMgr, Notepad, Calc & Timers, Notes, Settings (.cpl), Photo, Paint, Player + Window Switcher (Alt+Q)",
-        "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json"
+        "Full Utility & Media Suite: Files, TaskMgr, Notepad, Calc & Timers, Notes, Settings (.cpl), Photo, Paint, Player",
+        "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json",
+        "Emergency Recovery Always Active: Ctrl + Alt + Shift + E + --guard + --restore"
       ],
       "requirements": "Windows 10 / 11 (x64); zero developer tools needed — prebuilt WRM.exe (+crt-static) included.",
       "license": "MIT",
@@ -89,11 +89,11 @@
       "platforms": [
         {
           "type": "windows",
-          "label": "WRM v1 Beta 12 (win64.zip)",
-          "filename": "WRM-v1-Beta12-win64.zip",
-          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta12-win64.zip",
+          "label": "WRM v1 Beta 13 (win64.zip)",
+          "filename": "WRM-v1-Beta13-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta13-win64.zip",
           "size": "5.9 MB",
-          "sha256": "4273008f7c3e4d60e39d7ac9c275c83bd2bfee9c2fbf3b0c867854cb496e783e",
+          "sha256": "cd5a0e956ef87d51591fe5460d4c90d972166425b97dbe7b6434fdf03afc498d",
           "assetName": null
         },
         {
