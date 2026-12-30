@@ -25,9 +25,9 @@
   "apps": [
     {
       "id": "wrm",
-      "name": "WRM v1 Beta 11",
-      "tagline": "Authentic Windows 11 Dark Mica Shell Under 50 MB RAM (~16–25.5 MB active / 40.6 MB peak private): Zero Neon, Polished UI & 48×48 Sharp Icons.",
-      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.11 is a clean-room Windows 11 desktop shell and built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron/OpenGL bloat) verified running strictly under 50 MB private/active RAM on default Windows 10/11 PCs (~25.52 MB pre-trim startup, ~16 MB active idle, 0.10 MB post-trim working set, 40.62 MB OS peak private memory — no environment variables needed).\n\nWhat's New in Beta 11:\n• Authentic Windows 11 Dark Mica Redesign (Zero Neon): Replaced neon/AI colors with official Windows 11 Dark Mica (#242424) flyouts, neutral Acrylic taskbar (#202020), calm #0067c0 / #76b9ed Fluent controls, WinUI 3 buttons, and crisp vector Fluent app tiles where legacy Win7 DLL bitmaps looked dated.\n• Clean Windows 11 Desktop & Balanced Taskbar: Decluttered Desktop showing This PC, Recycle Bin, Files + real User/Public Desktop shortcuts (up to 21 apps across 3 columns with razor-sharp native 48×48 icons), plus a balanced Taskbar with subtle active RAM chip, Start orb, Search pill, Task View, 6 core pins & live running third-party apps.\n• Polished Start Menu & Quick Settings: Fixed Start Menu layout with 2×2 Recommended grid + circular user avatar footer + 'All apps >', and upgraded Quick Settings with Sun brightness & speaker SVG sliders featuring authentic 16px circular thumb knobs.\n• Razor-Sharp 48×48 Icons & Full 3rd-Party Extraction: Native 48×48 PrivateExtractIconsW + IShellItemImageFactory + IShellLinkW + .url + shell:AppsFolder + Lanczos3 downscale.\n• 100% Reversible RAM Shield + OPTIMIZE WINDOW + 4-page guide.pdf.\n\nReady to run out of the box: WRM-v1-Beta11-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta11-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
+      "name": "WRM v1 Beta 12",
+      "tagline": "Authentic Windows 11 Dark Mica Shell & All-in-One App Suite Under 50 MB RAM (25.5 MB pre-trim / 40.6 MB OS peak private): Zero Neon, 16 Component Screenshots & 48×48 Sharp Icons.",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.12 is a clean-room Windows 11 desktop shell and complete built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron/OpenGL bloat) verified running strictly under 50 MB RAM on real Windows 10/11 (25.49 MB pre-trim active startup, 0.10 MB post-trim working set, 40.58 MB OS peak private across all 16 components — no environment variables needed).\n\nWhat's New in Beta 12 (All 16 Components Polished & Screenshotted):\n• Zero-Neon Windows 11 Dark Mica Everywhere: Polished not only Desktop, Start Menu, All apps, and Quick Settings, but also Dynamic Live Pill, Clipboard History, Task View / Alt+Q Window Switcher, Files, Task Manager, Notepad, Calculator, Sticky Notes, Settings Hub, Gallery/Photo, Paint Annotator, and Media Player with calm #242424 Dark Mica & #0067c0 / #76b9ed Fluent tokens.\n• Live Gallery Updated with All 16 Component Screenshots: Browse Desktop, Start Menu, All apps, Quick Settings, Live Pill, Clipboard, Alt+Q Switcher, Files, TaskMgr, Notepad, Calc, Notes, Settings, Photo, Paint, and Media Player right inside this store listing.\n• Clean Windows 11 Desktop & Balanced Taskbar: This PC, Recycle Bin, Files + real User/Public Desktop shortcuts (crisp 48×48 icons across 3 columns), centered Acrylic taskbar, active RAM chip, and live running app pills.\n• Real 3rd-Party Icon Extraction: Native 48×48 PrivateExtractIconsW + IShellItemImageFactory + IShellLinkW + .url + shell:AppsFolder + Lanczos3 downscale.\n• 100% Reversible Old-Services RAM Shield + OPTIMIZE WINDOW + 4-page guide.pdf.\n\nReady to run out of the box: WRM-v1-Beta12-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta12-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
       "category": "Projects",
       "section": "projects",
@@ -52,12 +52,25 @@
       "screenshots": [
         "assets/apps/wrm/shot-1.webp",
         "assets/apps/wrm/shot-2.webp",
-        "assets/apps/wrm/shot-3.webp"
+        "assets/apps/wrm/shot-3.webp",
+        "assets/apps/wrm/shot-4.webp",
+        "assets/apps/wrm/shot-5.webp",
+        "assets/apps/wrm/shot-6.webp",
+        "assets/apps/wrm/shot-7.webp",
+        "assets/apps/wrm/shot-8.webp",
+        "assets/apps/wrm/shot-9.webp",
+        "assets/apps/wrm/shot-10.webp",
+        "assets/apps/wrm/shot-11.webp",
+        "assets/apps/wrm/shot-12.webp",
+        "assets/apps/wrm/shot-13.webp",
+        "assets/apps/wrm/shot-14.webp",
+        "assets/apps/wrm/shot-15.webp",
+        "assets/apps/wrm/shot-16.webp"
       ],
-      "version": "1.0.0-beta.11",
+      "version": "1.0.0-beta.12",
       "size": "5.9 MB",
       "releaseDate": "2026-12-30",
-      "whatsNew": "WRM v1 Beta 11: Complete Windows 11 Dark Mica UI polish (zero neon), decluttered Desktop (This PC, Recycle Bin, Files + real shortcuts), balanced Taskbar, Start Menu 2x2 Recommended grid + circular user avatar, and Quick Settings with Sun/Volume sliders and circular thumb knobs (~16-25.5 MB active / 40.62 MB peak private RAM).",
+      "whatsNew": "WRM v1 Beta 12: Polished every shell overlay and built-in utility (Live Pill, Clipboard, Alt+Q Switcher, Files, TaskMgr, Notepad, Calc, Notes, Settings, Photo, Paint, Player) to calm Windows 11 Dark Mica (#242424, zero neon) and updated the store gallery with live CI screenshots of all 16 components (25.49 MB startup / 40.58 MB peak private RAM).",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -76,11 +89,11 @@
       "platforms": [
         {
           "type": "windows",
-          "label": "WRM v1 Beta 11 (win64.zip)",
-          "filename": "WRM-v1-Beta11-win64.zip",
-          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta11-win64.zip",
+          "label": "WRM v1 Beta 12 (win64.zip)",
+          "filename": "WRM-v1-Beta12-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta12-win64.zip",
           "size": "5.9 MB",
-          "sha256": "1e6f23ddd742c577b5c6bd983a651304d369e891fc7e73bbffbcac7365909282",
+          "sha256": "4273008f7c3e4d60e39d7ac9c275c83bd2bfee9c2fbf3b0c867854cb496e783e",
           "assetName": null
         },
         {
