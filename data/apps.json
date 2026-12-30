@@ -25,9 +25,9 @@
   "apps": [
     {
       "id": "wrm",
-      "name": "WRM v1 Beta 10",
-      "tagline": "Authentic Windows 11 Shell Under 50 MB RAM (~25.8 MB active / 40.6 MB peak private): Razor-Sharp 48×48 Native Icons (Zero Blur) + Live Taskbar.",
-      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.10 is a clean-room Windows 11 desktop shell and built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron/OpenGL bloat) verified running strictly under 50 MB private/active RAM on default Windows 10/11 PCs (~25.82 MB active pre-trim, 0.10 MB post-trim working set, 40.6 MB OS peak private memory — no environment variables needed).\n\nWhat's New in Beta 10:\n• Razor-Sharp 48×48 Native Icons (Zero Blur): Upgraded PrivateExtractIconsW (48×48), IShellItemImageFactory (48×48), native HICON BITMAP sizing, and Lanczos3 downscaling for >64px assets so Desktop icons render 1:1 pixel-accurate at 48×48 (matching standard Windows 11 Desktop Medium icons across up to 21 shortcuts in 3 columns), Start Menu tiles render crisp 34×34 icons, and Taskbar icons render at exact 2:1 (24×24).\n• Real 3rd-Party App Icon Rendering Everywhere: Renders crisp native icons for Firefox, Chrome, Edge, 7-Zip, R, Anaconda, Store/UWP apps & more across Desktop shortcuts, Start Menu Pinned Row 3, Start Menu 'All apps >', Search results, Live Taskbar running apps, and Alt+Q Window Switcher.\n• Exact Windows 11 Visual Polish (< 50 MB RAM): Drop-shadow Desktop labels, real %USERNAME% footer & 'All apps >' toggle in Start Menu, 3×2 Windows 11 Fluent tile grid in Quick Settings, live running-app indicators, Notification Bell & far-right Show Desktop sliver on the 48px centered Acrylic Taskbar.\n• Under 50 MB RAM by Default: Zero-GPU CPU software compositing + 1280×720 capped wallpaper + EmptyWorkingSet trim + 100% reversible Old-Services RAM Shield.\n\nReady to run out of the box: WRM-v1-Beta10-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta10-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
+      "name": "WRM v1 Beta 11",
+      "tagline": "Authentic Windows 11 Dark Mica Shell Under 50 MB RAM (~16–25.5 MB active / 40.6 MB peak private): Zero Neon, Polished UI & 48×48 Sharp Icons.",
+      "description": "WRM (Windows Replacement Manager / Minimal Shell) v1.0.0-beta.11 is a clean-room Windows 11 desktop shell and built-in app suite written in pure Rust + Slint (static MSVC CRT +crt-static, Fat LTO, opt-level z, zero Chromium/Electron/OpenGL bloat) verified running strictly under 50 MB private/active RAM on default Windows 10/11 PCs (~25.52 MB pre-trim startup, ~16 MB active idle, 0.10 MB post-trim working set, 40.62 MB OS peak private memory — no environment variables needed).\n\nWhat's New in Beta 11:\n• Authentic Windows 11 Dark Mica Redesign (Zero Neon): Replaced neon/AI colors with official Windows 11 Dark Mica (#242424) flyouts, neutral Acrylic taskbar (#202020), calm #0067c0 / #76b9ed Fluent controls, WinUI 3 buttons, and crisp vector Fluent app tiles where legacy Win7 DLL bitmaps looked dated.\n• Clean Windows 11 Desktop & Balanced Taskbar: Decluttered Desktop showing This PC, Recycle Bin, Files + real User/Public Desktop shortcuts (up to 21 apps across 3 columns with razor-sharp native 48×48 icons), plus a balanced Taskbar with subtle active RAM chip, Start orb, Search pill, Task View, 6 core pins & live running third-party apps.\n• Polished Start Menu & Quick Settings: Fixed Start Menu layout with 2×2 Recommended grid + circular user avatar footer + 'All apps >', and upgraded Quick Settings with Sun brightness & speaker SVG sliders featuring authentic 16px circular thumb knobs.\n• Razor-Sharp 48×48 Icons & Full 3rd-Party Extraction: Native 48×48 PrivateExtractIconsW + IShellItemImageFactory + IShellLinkW + .url + shell:AppsFolder + Lanczos3 downscale.\n• 100% Reversible RAM Shield + OPTIMIZE WINDOW + 4-page guide.pdf.\n\nReady to run out of the box: WRM-v1-Beta11-win64.zip includes WRM.exe, guide.pdf, Install.bat, Uninstall.bat, Enable-Service-Shield.ps1, Restore-Service-Shield.ps1, README.txt, icon.ico, and OPTIMIZE WINDOW/.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINCLUDED FILE: OPTIMIZE WINDOW (Safe Apply + Full Revert)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nA lightweight, 100% transparent, zero-dependency Windows 10/11 gaming & RAM optimization toolkit (download standalone from the second tab above, or find it inside WRM-v1-Beta11-win64.zip).\n\nHOW TO USE OPTIMIZE WINDOW (STEP-BY-STEP GUIDE):\n1. Extract OPTIMIZE-WINDOW.zip to a permanent folder (keep backup_state.json in the same folder).\n2. Double-click Apply-Optimizations.cmd and accept the Administrator (UAC) prompt.\n3. Choose a preset (1 Recommended, 2 Full Gaming + VBS OFF, 3 Custom) and restart once.\n4. Undo anytime: Double-click Revert-Optimizations.cmd to restore every original setting.",
       "developer": "M Networks Global",
       "category": "Projects",
       "section": "projects",
@@ -35,12 +35,12 @@
       "tags": [
         "Windows 11",
         "Rust",
+        "Dark Mica",
         "48x48 Sharp Icons",
         "3rd-Party Icons",
         "Start Menu",
         "Quick Settings",
         "Service Shield",
-        "Explorer Replacement",
         "Under 50 MB RAM",
         "OPTIMIZE WINDOW",
         "Beta"
@@ -54,18 +54,18 @@
         "assets/apps/wrm/shot-2.webp",
         "assets/apps/wrm/shot-3.webp"
       ],
-      "version": "1.0.0-beta.10",
+      "version": "1.0.0-beta.11",
       "size": "5.9 MB",
       "releaseDate": "2026-12-30",
-      "whatsNew": "WRM v1 Beta 10: Upgraded desktop icon size & clarity to razor-sharp native 48×48 (PrivateExtractIconsW 48×48 + IShellItemImageFactory 48×48 + native HICON BITMAP dims + Lanczos3 downscale, 0% fractional stretch on desktop) across up to 21 desktop shortcuts in 3 columns, plus 34×34 Start Menu tiles and crisp 2:1 Taskbar icons (~25.82 MB active / 40.6 MB peak private RAM).",
+      "whatsNew": "WRM v1 Beta 11: Complete Windows 11 Dark Mica UI polish (zero neon), decluttered Desktop (This PC, Recycle Bin, Files + real shortcuts), balanced Taskbar, Start Menu 2x2 Recommended grid + circular user avatar, and Quick Settings with Sun/Volume sliders and circular thumb knobs (~16-25.5 MB active / 40.62 MB peak private RAM).",
       "releaseTag": null,
       "downloads": 0,
       "features": [
-        "Razor-Sharp 48×48 Desktop Icons (Zero Blur): Native 48×48 PrivateExtractIconsW + IShellItemImageFactory + Lanczos3 downscale (1:1 on Desktop across up to 21 shortcuts, 2:1 on Taskbar)",
-        "Strictly Under 50 MB RAM by Default: ~25.82 MB active pre-trim, 0.10 MB post-trim working set, 40.6 MB OS peak private memory + 1280×720 wallpaper cap",
-        "Real 3rd-Party App Icons Everywhere: IShellItemImageFactory + IShellLinkW + .url + shell:AppsFolder for Win32, Desktop, Start Menu Row 3 + 'All apps >', Search, Alt+Q Switcher & live running Taskbar windows",
-        "Exact Windows 11 Look: Clean drop-shadow Desktop labels, 48px centered Acrylic Taskbar with active indicators, Notification Bell & Show Desktop sliver",
-        "Windows 11 Centered Start Menu + 3×2 Fluent Quick Settings Flyout (Wi-Fi, Bluetooth, Night Light, Auto-Hide, Dark/Light, RAM Shield, Brightness, Volume)",
+        "Authentic Windows 11 Dark Mica UI (Zero Neon): Neutral #242424 Mica flyouts, #202020 Acrylic taskbar, WinUI 3 buttons, circular slider thumbs & clean Desktop",
+        "Razor-Sharp 48×48 Desktop Icons (Zero Blur): Native 48×48 PrivateExtractIconsW + IShellItemImageFactory + Lanczos3 downscale (1:1 on Desktop, 2:1 on Taskbar)",
+        "Strictly Under 50 MB RAM by Default: ~25.52 MB pre-trim startup, ~16 MB active idle, 0.10 MB post-trim working set, 40.62 MB OS peak private + 1280×720 wallpaper cap",
+        "Real 3rd-Party App Icons Everywhere: IShellItemImageFactory + IShellLinkW + .url + shell:AppsFolder for Win32, Desktop, Start Menu Row 3 + 'All apps >', Search, Alt+Q Switcher & live Taskbar",
+        "Windows 11 Centered Start Menu (2×2 Recommended + User Avatar) + 3×2 Fluent Quick Settings Flyout",
         "Automatic Old-Services RAM Shield (Enable-Service-Shield.ps1 + Restore-Service-Shield.ps1) + 4-page guide.pdf",
         "Full Utility & Media Suite: Files, TaskMgr, Notepad, Calc & Timers, Notes, Settings (.cpl), Photo, Paint, Player + Window Switcher (Alt+Q)",
         "OPTIMIZE WINDOW included: Safe Apply + Full Revert Windows 10/11 optimizer with backup_state.json"
@@ -76,11 +76,11 @@
       "platforms": [
         {
           "type": "windows",
-          "label": "WRM v1 Beta 10 (win64.zip)",
-          "filename": "WRM-v1-Beta10-win64.zip",
-          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta10-win64.zip",
+          "label": "WRM v1 Beta 11 (win64.zip)",
+          "filename": "WRM-v1-Beta11-win64.zip",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WRM-v1-Beta11-win64.zip",
           "size": "5.9 MB",
-          "sha256": "e7cc8931bc3f68d9182f90cb1a0121628bf2c2e9183ace14ffeae561323554f3",
+          "sha256": "1e6f23ddd742c577b5c6bd983a651304d369e891fc7e73bbffbcac7365909282",
           "assetName": null
         },
         {
