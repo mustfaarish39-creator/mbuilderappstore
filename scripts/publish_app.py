@@ -142,7 +142,7 @@ def main() -> int:
     parser.add_argument("--tagline", help="Short one-line tagline")
     parser.add_argument("--description", help="Full app description")
     parser.add_argument("--category", default="Apps", help="Category (Apps, Communication, Games, Tools, Productivity, AI & Media, Utilities, Web Apps, Projects, Upcoming)")
-    parser.add_argument("--developer", default="M Networks Global", help="Developer/publisher name")
+    parser.add_argument("--developer", default="M NETWORKS GLOBAL-M APP PRODUCTIONS", help="Developer/publisher name")
     parser.add_argument("--version", default="1.0.0", help="App version string")
     parser.add_argument("--whats-new", default="Initial release on M APP BUILDER STORE.", help="Release notes / changelog")
     parser.add_argument("--file", help="Path to build artifact (APK, EXE, DMG, AppImage, ZIP, etc.)")
@@ -351,7 +351,7 @@ def main() -> int:
         "name": app_name,
         "tagline": args.tagline or (existing.get("tagline") if existing else app_name),
         "description": args.description or (existing.get("description") if existing else (args.tagline or app_name)),
-        "developer": args.developer or (existing.get("developer") if existing else "M Networks Global"),
+        "developer": args.developer or (existing.get("developer") if existing else "M NETWORKS GLOBAL-M APP PRODUCTIONS"),
         "category": args.category or (existing.get("category") if existing else "Apps"),
         "status": computed_status,
         "keepInUpcoming": keep_in_upcoming,

@@ -1,6 +1,6 @@
 # M APP BUILDER STORE
 
-Official zero-cost app store built by **M Networks Global**. Hosted on **GitHub Pages** with direct binary downloads on **GitHub Releases**.
+Official zero-cost app store built by **M NETWORKS GLOBAL-M APP PRODUCTIONS**. Hosted on **GitHub Pages** with direct binary downloads on **GitHub Releases**.
 
 **Live Store:** https://mustfaarish39-creator.github.io/mbuilderappstore/
 

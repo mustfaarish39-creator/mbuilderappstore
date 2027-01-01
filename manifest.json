@@ -1,7 +1,7 @@
 {
   "name": "M APP BUILDER STORE",
   "short_name": "M App Store",
-  "description": "Official zero-cost app store by M Networks Global. Browse and download verified apps, tools, and web apps.",
+  "description": "Official zero-cost app store by M NETWORKS GLOBAL-M APP PRODUCTIONS. Browse and download verified apps, tools, and web apps.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

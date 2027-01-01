@@ -495,10 +495,10 @@
       const emptyDesc = el.emptyState.querySelector(".empty-desc");
       if (state.activeCategory === "Projects" && !state.search.trim()) {
         if (emptyTitle) emptyTitle.textContent = "No projects published yet";
-        if (emptyDesc) emptyDesc.textContent = "Source code, prototypes, and builds from M Networks Global will appear here.";
+        if (emptyDesc) emptyDesc.textContent = "Source code, prototypes, and builds from M NETWORKS GLOBAL-M APP PRODUCTIONS will appear here.";
       } else if (state.activeCategory === "Upcoming" && !state.search.trim()) {
         if (emptyTitle) emptyTitle.textContent = "No upcoming releases yet";
-        if (emptyDesc) emptyDesc.textContent = "Future apps and projects from M Networks Global will appear here before launch.";
+        if (emptyDesc) emptyDesc.textContent = "Future apps and projects from M NETWORKS GLOBAL-M APP PRODUCTIONS will appear here before launch.";
       } else {
         if (emptyTitle) emptyTitle.textContent = "No matching apps found";
         if (emptyDesc) emptyDesc.textContent = "Try another search term or clear your category filter.";
@@ -511,6 +511,8 @@
           const plat = primaryPlatform(app);
           const upcoming = isUpcoming(app);
           const launched = isLaunchedFromUpcoming(app);
+          const devName = app.developer || "M NETWORKS GLOBAL-M APP PRODUCTIONS";
+          const isJoint = devName.toUpperCase().includes("JOINT");
           const uniquePlatforms = [...new Set((app.platforms || []).map((p) => platformShortLabel(p.type)))];
           const actionLabel = upcoming ? "Soon" : (plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install"));
           const metaLabel = upcoming
@@ -522,12 +524,13 @@
                 <img src="${escapeHtml(safeUrl(app.icon || "assets/logo-192.png"))}" alt="${escapeHtml(app.name)} icon" class="app-card-icon" loading="lazy" />
                 <div class="app-card-head">
                   <h3 class="app-card-name"><button type="button" class="card-title-btn" data-open-app="${escapeHtml(app.id)}">${escapeHtml(app.name)}</button></h3>
-                  <p class="app-card-dev">${escapeHtml(app.developer || "M Networks Global")}</p>
+                  <p class="app-card-dev">${escapeHtml(devName)}</p>
                 </div>
               </div>
               <p class="app-card-tagline">${escapeHtml(app.tagline || "")}</p>
               <div class="app-card-badges">
                 ${launched ? `<span class="pill pill-launched">Launched</span>` : ""}
+                ${isJoint ? `<span class="pill pill-joint">Edited by Owner</span>` : ""}
                 ${uniquePlatforms.map((l) => `<span class="pill pill-platform">${escapeHtml(l)}</span>`).join("")}
                 <span class="pill pill-version">${upcoming ? "Upcoming" : `v${escapeHtml(app.version || "1.0.0")}`}</span>
               </div>
@@ -643,6 +646,9 @@
             ? `Open ${activePlat.label || "Web App"}`
             : `Download ${activePlat.label || platformShortLabel(activePlat.type)}`;
 
+    const devName = app.developer || "M NETWORKS GLOBAL-M APP PRODUCTIONS";
+    const isJoint = devName.toUpperCase().includes("JOINT");
+
     el.appModalBody.innerHTML = `
       ${launched
         ? `<div class="launched-banner" role="status">
@@ -655,11 +661,16 @@
         <div class="detail-head-info">
           <h2 class="detail-title" id="modal-app-name">${escapeHtml(app.name)}</h2>
           <div class="detail-dev">
-            <span>${escapeHtml(app.developer || "M Networks Global")}</span>
-            <svg class="verified-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2 9.19 4.26 5.66 4.44 4.86 7.88 2.2 10.22 3.3 13.6 2.2 16.98l2.66 2.34.8 3.44 3.53.18L12 25.2l2.81-2.26 3.53-.18.8-3.44 2.66-2.34-1.1-3.38 1.1-3.38-2.66-2.34-.8-3.44-3.53-.18L12 2zm-1.1 14.3-3.2-3.2 1.4-1.4 1.8 1.8 4.6-4.6 1.4 1.4-6 6z" transform="scale(0.86) translate(2 0.2)" />
-            </svg>
+            <span>${escapeHtml(devName)}</span>
+            ${isJoint
+              ? `<span class="pill pill-joint">Edited by Owner</span>`
+              : `<svg class="verified-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2 9.19 4.26 5.66 4.44 4.86 7.88 2.2 10.22 3.3 13.6 2.2 16.98l2.66 2.34.8 3.44 3.53.18L12 25.2l2.81-2.26 3.53-.18.8-3.44 2.66-2.34-1.1-3.38 1.1-3.38-2.66-2.34-.8-3.44-3.53-.18L12 2zm-1.1 14.3-3.2-3.2 1.4-1.4 1.8 1.8 4.6-4.6 1.4 1.4-6 6z" transform="scale(0.86) translate(2 0.2)" />
+                </svg>`}
           </div>
+          ${isJoint
+            ? `<div class="joint-notice"><strong>M NETWORK GLOBAL-M APP PRODUCTIONS-JOINT:</strong> Built or edited on top of an existing third-party app. This is not an original M NETWORKS GLOBAL-M APP PRODUCTIONS app; this app was only edited by the owner.</div>`
+            : ""}
           <p class="detail-tagline">${escapeHtml(app.tagline || "")}</p>
         </div>
       </div>
@@ -922,6 +933,16 @@
     $("hero-primary-btn").addEventListener("click", () => {
       $("catalog-section")?.scrollIntoView({ behavior: "smooth" });
     });
+
+    const cornerCard = $("publisher-corner");
+    const cornerToggle = $("publisher-corner-toggle");
+    if (cornerCard && cornerToggle) {
+      cornerToggle.addEventListener("click", () => {
+        const collapsed = cornerCard.classList.toggle("collapsed");
+        cornerToggle.textContent = collapsed ? "+" : "−";
+        cornerToggle.setAttribute("aria-expanded", String(!collapsed));
+      });
+    }
 
     // Category chips delegation
     el.categoryChips.addEventListener("click", (e) => {
