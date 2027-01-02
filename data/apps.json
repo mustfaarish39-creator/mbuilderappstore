@@ -54,9 +54,9 @@
         "assets/apps/winona/shot-1.jpg"
       ],
       "version": "1.0.0",
-      "size": "2.5 MB",
+      "size": "2.4 MB",
       "releaseDate": "2027-01-02",
-      "whatsNew": "Initial v1.0.0 release of WinOnA — Windows on Android with minimalist Obsidian & Champagne Gold UI.",
+      "whatsNew": "Updated WinOnA app icon to minimalist White, Grey & Black design.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -68,7 +68,7 @@
         "Storage breakdown & built-in Debug Log Viewer (Copy Logs + Export Debug Log)"
       ],
       "requirements": "Android 12+ (minSdk 31, targetSdk 35), arm64-v8a device, 2–8 GB free storage for runtime pack / BYO ISO",
-      "license": "Free • Open Source",
+      "license": "Free",
       "sourceUrl": "",
       "platforms": [
         {
@@ -76,8 +76,8 @@
           "label": "Android APK",
           "filename": "WinOnA-v1.0.0-arm64.apk",
           "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WinOnA-v1.0.0-arm64.apk",
-          "size": "2.5 MB",
-          "sha256": "40e71cddd4c930e64ca536ae095e896eb1e7a97351dd19054e0e9f1e2bdddc7b",
+          "size": "2.4 MB",
+          "sha256": "4d6238090585cefa6815377b9081e06117294163d40e3443cabddd5b7bef40cc",
           "assetName": null,
           "releaseTag": null
         }
