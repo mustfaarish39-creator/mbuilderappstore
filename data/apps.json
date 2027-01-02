@@ -56,7 +56,7 @@
       "version": "1.0.0",
       "size": "2.5 MB",
       "releaseDate": "2027-01-02",
-      "whatsNew": "Deep runtime & pack fixes: switched Hangover 11.16 runtime pack to Debian 12 Bookworm (.deb data.tar.xz + dxvk.tar.gz), added full .deb ArArchive + nested package extraction, ELF PT_INTERP runtime diagnostics, fixed 0-byte INSTALLED snapshot bug, smart ZIP main-.exe ranking, and instant Cancel/Pause socket abort.",
+      "whatsNew": "Fixed HTTP download errors by invalidating stale pre-update manifest caches, hardening 301/302/303/307/308 redirects, pointing Hangover 11.16 to Bookworm data.tar.xz, and unpacking .deb + dxvk packs natively.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -77,7 +77,7 @@
           "filename": "WinOnA-v1.0.0-arm64.apk",
           "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WinOnA-v1.0.0-arm64.apk",
           "size": "2.5 MB",
-          "sha256": "3e4ee8e932cc7b3b6d32df9d7c43942bf6a9eb7471bcdc9aec70dfe5d59e9d0f",
+          "sha256": "9f18bcda7e39b3a3b25c66bd72add5f66692f2661ade946530047e9b03723ed7",
           "assetName": null,
           "releaseTag": null
         }
