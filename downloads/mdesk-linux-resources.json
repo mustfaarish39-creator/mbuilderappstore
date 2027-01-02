@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "remoteManifestUrl": "https://raw.githubusercontent.com/mustfaarish39-creator/mbuilderappstore/main/downloads/mdesk-linux-resources.json",
+  "resources": [
+    {
+      "id": "archlinux-arm64",
+      "name": "Arch Linux ARM (AArch64) Rootfs",
+      "preset": "AArch64 Generic • Rolling",
+      "description": "Full Arch Linux ARM (aarch64) base userspace root filesystem (~900 MB compressed). Supports pacman package management and XFCE, LXQt, or KDE Plasma desktop setups.",
+      "type": "direct",
+      "downloadUrl": "https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+      "fallbackUrl": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+      "infoUrl": "https://archlinuxarm.org/platforms/armv8/generic",
+      "fileName": "ArchLinuxARM-aarch64-latest.tar.gz",
+      "approxSizeBytes": 943718400,
+      "requiredFreeBytes": 4294967296,
+      "sha256": "",
+      "archiveFormat": "tar.gz"
+    },
+    {
+      "id": "alpine-arm64",
+      "name": "Alpine Linux Mini Rootfs (AArch64)",
+      "preset": "Lightweight • musl / apk",
+      "description": "Ultra-lightweight Alpine Linux AArch64 mini rootfs option (~4.5 MB base archive + apk packages). Open the official downloads page in your browser, grab the aarch64 minirootfs .tar.gz, and import it here.",
+      "type": "webpage",
+      "downloadUrl": "https://alpinelinux.org/downloads/",
+      "fallbackUrl": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/aarch64/",
+      "infoUrl": "https://alpinelinux.org/downloads/",
+      "fileName": "alpine-minirootfs-aarch64.tar.gz",
+      "approxSizeBytes": 4718592,
+      "requiredFreeBytes": 4294967296,
+      "sha256": "",
+      "archiveFormat": "tar.gz"
+    }
+  ]
+}
