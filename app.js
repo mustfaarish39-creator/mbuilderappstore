@@ -10,6 +10,7 @@
   const RELEASES_CACHE_KEY = "m_store_releases_cache_v1";
   const RELEASES_TTL_MS = 5 * 60 * 1000;
   const THEME_KEY = "m_store_theme";
+  const MISSION_SUPPORT_KEY = "m_store_mission_vr_supported";
 
   const state = {
     store: null,
@@ -31,6 +32,7 @@
     categoryChips: $("category-chips"),
     featuredSection: $("featured-section"),
     featuredGrid: $("featured-grid"),
+    missionSection: $("mission-vr"),
     topSection: $("top-apps-section"),
     topList: $("top-apps-list"),
     catalogHeading: $("catalog-heading"),
@@ -570,6 +572,19 @@
     el.readyShelf.hidden = isFiltered || state.apps.length > 1;
     // Keep hero visible on default home view, hide when actively searching
     el.heroSection.hidden = Boolean(state.search.trim()) || state.activeCategory !== "All" || state.activeTab === "top";
+    if (el.missionSection) {
+      const q = state.search.trim().toLowerCase();
+      const matchesMissionSearch = q && (
+        "mission virtual reality for everyone vitual 2035 pdf tron grid".includes(q) ||
+        q.includes("virtual") ||
+        q.includes("mission") ||
+        q.includes("vr") ||
+        q.includes("2035")
+      );
+      el.missionSection.hidden = q
+        ? !matchesMissionSearch
+        : (state.activeCategory !== "All" || state.activeTab === "top");
+    }
   }
 
   function syncNavTabs() {
@@ -898,6 +913,13 @@
 
   function handleHashRoute() {
     const hash = location.hash || "";
+    if (hash === "#mission-vr") {
+      if (state.activeCategory !== "All" || state.activeTab !== "all" || state.search) {
+        clearFilters();
+      }
+      el.missionSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     if (hash.startsWith("#app/")) {
       const id = decodeURIComponent(hash.slice(5));
       if (state.apps.some((a) => a.id === id)) {
@@ -957,6 +979,49 @@
 
     $("hero-primary-btn").addEventListener("click", () => {
       $("catalog-section")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // #mission virtual reality for everyone actions
+    const missionSupportBtn = $("mission-support-btn");
+    const missionSupportNote = $("mission-support-note");
+    const syncMissionSupportUI = (supported) => {
+      if (!missionSupportBtn) return;
+      missionSupportBtn.classList.toggle("supported", supported);
+      missionSupportBtn.textContent = supported ? "Supported ✓" : "Support This Idea";
+      if (missionSupportNote) {
+        missionSupportNote.innerHTML = supported
+          ? "Thank you for supporting <strong>#mission virtual reality for everyone</strong>! Share the blueprint PDF to help bring free, open VR to 2035."
+          : "Click <strong>Support This Idea</strong> or share the PDF to help grow community support for #mission virtual reality for everyone.";
+      }
+    };
+    if (missionSupportBtn) {
+      syncMissionSupportUI(localStorage.getItem(MISSION_SUPPORT_KEY) === "1");
+      missionSupportBtn.addEventListener("click", () => {
+        const next = localStorage.getItem(MISSION_SUPPORT_KEY) !== "1";
+        localStorage.setItem(MISSION_SUPPORT_KEY, next ? "1" : "0");
+        syncMissionSupportUI(next);
+        showToast(
+          next
+            ? "Thank you for supporting #mission virtual reality for everyone!"
+            : "Support pledge removed."
+        );
+      });
+    }
+
+    $("mission-download-pdf")?.addEventListener("click", () => {
+      showToast("Downloading Vitual Reality — 2035 Master Vision PDF…");
+    });
+
+    $("mission-share-btn")?.addEventListener("click", () => {
+      const missionUrl = `${location.origin}${location.pathname}#mission-vr`;
+      const shareText = "Support #mission virtual reality for everyone — Free, Open & Decentralized Virtual Reality (2035) Master Vision PDF:";
+      if (navigator.share) {
+        navigator
+          .share({ title: "#mission virtual reality for everyone", text: shareText, url: missionUrl })
+          .catch(() => copyText(missionUrl, "Mission link copied!"));
+      } else {
+        copyText(missionUrl, "Mission link copied!");
+      }
     });
 
     const cornerCard = $("publisher-corner");

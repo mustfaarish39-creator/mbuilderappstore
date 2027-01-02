@@ -1105,6 +1105,261 @@ code {
   margin-top: 16px;
 }
 
+/* #mission virtual reality for everyone Section */
+.mission-card {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-tonal) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.mission-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mission-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mission-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #082f49;
+  color: #7dd3fc;
+}
+
+.mission-pill-free {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.mission-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.mission-support-lead {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.mission-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.mission-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.btn-support {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #0284c7;
+  background: transparent;
+  color: #0369a1;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), transform 0.12s var(--ease);
+}
+
+.btn-support:hover {
+  background: #e0f2fe;
+}
+
+.btn-support.supported {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+[data-theme="dark"] .btn-support {
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+[data-theme="dark"] .btn-support:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+[data-theme="dark"] .btn-support.supported {
+  background: #0ea5e9;
+  color: #061826;
+  border-color: #0ea5e9;
+}
+
+.mission-support-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.mission-doc-col {
+  display: flex;
+  align-items: stretch;
+}
+
+.mission-doc-card {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-doc-cover {
+  background: linear-gradient(135deg, #05070d 0%, #0b162c 62%, #082f49 100%);
+  color: #f8fafc;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.mission-doc-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.mission-doc-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mission-doc-meta {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.mission-doc-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.mission-doc-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.mission-pdf-tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.mission-doc-filename {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.mission-doc-size {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.mission-doc-toc {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.mission-doc-toc li {
+  margin-bottom: 5px;
+}
+
+.mission-doc-toc strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .mission-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 18px;
+  }
+}
+
 /* Empty State */
 .empty-state {
   text-align: center;
