@@ -224,11 +224,14 @@
     {
       "id": "ntnp",
       "name": "NTNP",
-      "tagline": "Offline messaging, voice calls, and local media sharing over Bluetooth, Wi-Fi, and Hotspot — no internet required.",
-      "description": "⚠️ NOTE: This app is currently in active development, so many features may not work properly yet.\n\nNTNP (NETWORKING THE NETWORK OF THE PEOPLE) keeps you connected when mobile data or Wi-Fi internet isn't available. Built for direct peer-to-peer communication, NTNP links nearby Android phones over Bluetooth and local Wi-Fi or Hotspot so you can message, call, share files, and stream media completely offline.\n\nMessages and files automatically pass through nearby NTNP devices to reach people beyond direct Bluetooth range, helping keep everyone connected in low-signal areas, campuses, events, or during outages. On the same Wi-Fi or Hotspot, NTNP also unlocks fast media sharing through WePlay — a built-in local video and photo feed hosted right from any phone with zero external servers or setup commands.\n\nTechnical Details:\n• Package Name: mappbuilder.mtech.mscience.mnetworksofindia.ntnp.ver1.officialrelease\n• Version: 1.0.5 (versionCode: 18)\n• Download Size: 1.69 MB (signed release APK)\n• Internet: Not required\n• Hardware: Bluetooth (required); Microphone (optional, for voice calls & voice notes); Wi-Fi / Hotspot (optional, for WePlay & fast local transfers)\n• Permissions: Bluetooth / Nearby Devices, Microphone, Notifications, Media/Photos access (supports Android 14+ Selected Photos), and background battery exemption for reliable relay\n• Secondary Categories: Social / Utilities",
+      "tagline": "Still under development — many features will not work yet. (Offline Bluetooth & Wi-Fi prototype)",
+      "description": "⚠️ IN PROGRESS — STILL UNDER DEVELOPMENT:\nThis app is currently being built and does not work reliably yet. Many features listed below are incomplete or will not work properly right now.\n\nNTNP (NETWORKING THE NETWORK OF THE PEOPLE) keeps you connected when mobile data or Wi-Fi internet isn't available. Built for direct peer-to-peer communication, NTNP links nearby Android phones over Bluetooth and local Wi-Fi or Hotspot so you can message, call, share files, and stream media completely offline.\n\nMessages and files automatically pass through nearby NTNP devices to reach people beyond direct Bluetooth range, helping keep everyone connected in low-signal areas, campuses, events, or during outages. On the same Wi-Fi or Hotspot, NTNP also unlocks fast media sharing through WePlay — a built-in local video and photo feed hosted right from any phone with zero external servers or setup commands.\n\nTechnical Details:\n• Package Name: mappbuilder.mtech.mscience.mnetworksofindia.ntnp.ver1.officialrelease\n• Version: 1.0.5 (versionCode: 18)\n• Download Size: 1.69 MB (signed release APK)\n• Internet: Not required\n• Hardware: Bluetooth (required); Microphone (optional, for voice calls & voice notes); Wi-Fi / Hotspot (optional, for WePlay & fast local transfers)\n• Permissions: Bluetooth / Nearby Devices, Microphone, Notifications, Media/Photos access (supports Android 14+ Selected Photos), and background battery exemption for reliable relay\n• Secondary Categories: Social / Utilities",
       "developer": "M NETWORKS GLOBAL-M APP PRODUCTIONS",
       "category": "Communication",
+      "status": "in-progress",
+      "statusNote": "This app is currently being built and is not finished yet — many features will not work properly right now.",
       "tags": [
+        "In Progress",
         "Offline",
         "Bluetooth",
         "Mesh",
@@ -236,8 +239,7 @@
         "Hotspot",
         "Chat",
         "Voice Calls",
-        "WePlay",
-        "In Development"
+        "WePlay"
       ],
       "featured": true,
       "featuredOrder": 3,
@@ -249,7 +251,7 @@
       "version": "1.0.5",
       "size": "1.7 MB",
       "releaseDate": "2026-12-27",
-      "whatsNew": "⚠️ In development — some features may not work properly yet.\n\n• 100 MB Sliding-Window Video Cache: Large videos (> 15 MB) now start immediately via a local caching proxy that prefetches 1 MB chunks ahead and automatically deletes old played chunks past 100 MB.\n• Fast Small-Video Playback: Clips ≤ 15 MB now prefetch directly to local cache so they start almost instantly with no HTTP stalling.\n• Live Cache Indicator: Added a real-time Cache: X MB / 100 MB badge while streaming large videos in WePlay and Servers.\n• Bluetooth Compatibility Fix: Resolved the legacy android.permission.BLUETOOTH error on Xiaomi/MIUI devices and improved permission prompts.\n• Improved WePlay & Server Reliability: Fixed local persistence for picked uploads, added server catalog thumbnails, Wi-Fi/Hotspot server discovery cards, remote likes and comments over Wi-Fi/Hotspot, buffering spinners, error messages, and an external player fallback.\n• Stability & Performance Upgrades: Streaming file sends and gateway relays (no large RAM spikes), async video thumbnails, background chat saving, cleaner Wi-Fi/Bluetooth call handling, reuseAddress on LAN restarts, and full removal of unsafe null assertions.",
+      "whatsNew": "⚠️ IN PROGRESS: This app is still under active development — many features do not work properly yet.\n\n• 100 MB Sliding-Window Video Cache: Large videos (> 15 MB) now start immediately via a local caching proxy that prefetches 1 MB chunks ahead and automatically deletes old played chunks past 100 MB.\n• Fast Small-Video Playback: Clips ≤ 15 MB now prefetch directly to local cache so they start almost instantly with no HTTP stalling.\n• Live Cache Indicator: Added a real-time Cache: X MB / 100 MB badge while streaming large videos in WePlay and Servers.\n• Bluetooth Compatibility Fix: Resolved the legacy android.permission.BLUETOOTH error on Xiaomi/MIUI devices and improved permission prompts.\n• Improved WePlay & Server Reliability: Fixed local persistence for picked uploads, added server catalog thumbnails, Wi-Fi/Hotspot server discovery cards, remote likes and comments over Wi-Fi/Hotspot, buffering spinners, error messages, and an external player fallback.\n• Stability & Performance Upgrades: Streaming file sends and gateway relays (no large RAM spikes), async video thumbnails, background chat saving, cleaner Wi-Fi/Bluetooth call handling, reuseAddress on LAN restarts, and full removal of unsafe null assertions.",
       "releaseTag": null,
       "downloads": 0,
       "features": [

@@ -168,6 +168,12 @@
     );
   }
 
+  function isInProgress(app) {
+    if (!app || isLaunchedFromUpcoming(app) || isUpcoming(app)) return false;
+    const status = String(app.status || "").toLowerCase();
+    return status === "in-progress" || status === "in_progress";
+  }
+
   /* -------------------- Theme -------------------- */
   function initTheme() {
     const saved = localStorage.getItem(THEME_KEY);
@@ -396,17 +402,23 @@
         const plat = primaryPlatform(app);
         const upcoming = isUpcoming(app);
         const launched = isLaunchedFromUpcoming(app);
+        const inProgress = isInProgress(app);
         const cover = app.banner || (app.screenshots && app.screenshots[0]) || "assets/hero-banner.webp";
-        const badgeText = launched ? "Launched" : (upcoming ? "Upcoming" : (app.category || "Featured"));
+        const badgeText = launched ? "Launched" : (upcoming ? "Upcoming" : (inProgress ? "In Progress" : (app.category || "Featured")));
+        const badgeClass = inProgress ? "featured-badge featured-badge-amber" : "featured-badge";
         const subText = upcoming
           ? "Coming soon"
-          : (launched ? "This app is launched" : `${platformShortLabel(plat.type)} • v${app.version || "1.0.0"}`);
+          : (launched
+            ? "This app is launched"
+            : (inProgress
+              ? `In Progress • v${app.version || "1.0.0"}`
+              : `${platformShortLabel(plat.type)} • v${app.version || "1.0.0"}`));
         const actionLabel = upcoming ? "Soon" : (plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install"));
         return `
           <article class="featured-card" data-open-app="${escapeHtml(app.id)}">
             <div class="featured-cover">
               <img src="${escapeHtml(safeUrl(cover))}" alt="${escapeHtml(app.name)} banner" loading="lazy" />
-              <span class="featured-badge">${escapeHtml(badgeText)}</span>
+              <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
             </div>
             <div class="featured-body">
               <img src="${escapeHtml(safeUrl(app.icon || "assets/logo-192.png"))}" alt="${escapeHtml(app.name)} icon" class="app-icon-md" loading="lazy" />
@@ -511,13 +523,18 @@
           const plat = primaryPlatform(app);
           const upcoming = isUpcoming(app);
           const launched = isLaunchedFromUpcoming(app);
+          const inProgress = isInProgress(app);
           const devName = app.developer || "M NETWORKS GLOBAL-M APP PRODUCTIONS";
           const isJoint = devName.toUpperCase().includes("JOINT");
           const uniquePlatforms = [...new Set((app.platforms || []).map((p) => platformShortLabel(p.type)))];
           const actionLabel = upcoming ? "Soon" : (plat.type === "project" ? "View" : (plat.type === "web" ? "Open" : "Install"));
           const metaLabel = upcoming
             ? (app.releaseDate ? `Target ${formatDate(app.releaseDate)}` : "Coming soon")
-            : (launched ? "This app is launched" : `${app.size || plat.size || "Free"} • ${formatNumber(app.downloads || 0)} dl`);
+            : (launched
+              ? "This app is launched"
+              : (inProgress
+                ? `In Progress • ${app.size || plat.size || "Free"}`
+                : `${app.size || plat.size || "Free"} • ${formatNumber(app.downloads || 0)} dl`));
           return `
             <article class="app-card" data-open-app="${escapeHtml(app.id)}">
               <div class="app-card-top">
@@ -530,6 +547,7 @@
               <p class="app-card-tagline">${escapeHtml(app.tagline || "")}</p>
               <div class="app-card-badges">
                 ${launched ? `<span class="pill pill-launched">Launched</span>` : ""}
+                ${inProgress ? `<span class="pill pill-in-progress">In Progress</span>` : ""}
                 ${isJoint ? `<span class="pill pill-joint">Edited by Owner</span>` : ""}
                 ${uniquePlatforms.map((l) => `<span class="pill pill-platform">${escapeHtml(l)}</span>`).join("")}
                 <span class="pill pill-version">${upcoming ? "Upcoming" : `v${escapeHtml(app.version || "1.0.0")}`}</span>
@@ -635,6 +653,7 @@
 
     const upcoming = isUpcoming(app);
     const launched = isLaunchedFromUpcoming(app);
+    const inProgress = isInProgress(app);
     const shareUrl = `${location.origin}${location.pathname}#app/${encodeURIComponent(app.id)}`;
     const primaryLabel = activePlat.isStorePwa
       ? "Install Store App"
@@ -654,6 +673,12 @@
         ? `<div class="launched-banner" role="status">
             <strong>This app is launched!</strong>
             <span>${escapeHtml(app.launchNote || "Available now — download or open using the button below.")}</span>
+          </div>`
+        : ""}
+      ${inProgress
+        ? `<div class="in-progress-banner" role="status">
+            <strong>In Progress — Under Active Development</strong>
+            <span>${escapeHtml(app.statusNote || "This app is currently being built and is not finished yet — many features will not work properly right now.")}</span>
           </div>`
         : ""}
       <div class="detail-header">

@@ -561,6 +561,36 @@ code {
   color: var(--accent-text);
 }
 
+.pill-in-progress {
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.featured-badge.featured-badge-amber {
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+  border: 1px solid color-mix(in srgb, var(--badge-amber-text) 28%, transparent);
+}
+
+.in-progress-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: var(--badge-amber-bg);
+  border: 1px solid color-mix(in srgb, var(--badge-amber-text) 35%, transparent);
+  color: var(--badge-amber-text);
+  font-size: 13.5px;
+}
+
+.in-progress-banner strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--badge-amber-text);
+}
+
 /* Hero Banner */
 .hero-section {
   padding-top: 8px;

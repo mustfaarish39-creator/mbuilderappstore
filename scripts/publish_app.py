@@ -154,6 +154,8 @@ def main() -> int:
     parser.add_argument("--keep-in-upcoming", action="store_true", help="Keep listing visible in Upcoming tab even after launch")
     parser.add_argument("--launched", action="store_true", help="Mark a previously upcoming app as Launched (shows 'This app is launched!' banner)")
     parser.add_argument("--launch-note", help="Optional custom message shown in the Launched banner")
+    parser.add_argument("--in-progress", action="store_true", help="Mark app as In Progress / Under Development")
+    parser.add_argument("--status-note", help="Optional custom warning message shown in the In Progress banner")
     parser.add_argument("--release-date", help="Optional release or target date (YYYY-MM-DD)")
     parser.add_argument("--platform", help="Override platform type (android, windows, macos, linux, web, project, upcoming, zip)")
     parser.add_argument("--platform-label", help="Override platform button label")
@@ -341,10 +343,16 @@ def main() -> int:
     )
     if is_launched:
         computed_status = "launched"
+    elif args.in_progress:
+        computed_status = "in-progress"
     elif args.upcoming or args.category == "Upcoming":
         computed_status = "upcoming"
+    elif existing and existing.get("status") == "in-progress" and not args.launched and not args.upcoming:
+        computed_status = "in-progress"
     else:
         computed_status = existing.get("status") if (existing and not has_live_artifact) else "live"
+
+    status_note = args.status_note if args.status_note is not None else (existing.get("statusNote", "") if existing else "")
 
     entry = {
         "id": app_id,
@@ -354,6 +362,7 @@ def main() -> int:
         "developer": args.developer or (existing.get("developer") if existing else "M NETWORKS GLOBAL-M APP PRODUCTIONS"),
         "category": args.category or (existing.get("category") if existing else "Apps"),
         "status": computed_status,
+        "statusNote": status_note,
         "keepInUpcoming": keep_in_upcoming,
         "launched": is_launched,
         "launchNote": args.launch_note or (existing.get("launchNote", "") if existing else ""),
