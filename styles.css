@@ -1247,6 +1247,21 @@ code {
   color: var(--text-secondary);
 }
 
+.mission-disclaimer {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.mission-disclaimer strong {
+  color: var(--text-primary);
+}
+
 .mission-doc-col {
   display: flex;
   align-items: stretch;
