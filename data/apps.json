@@ -54,9 +54,9 @@
         "assets/apps/winona/banner-bw.jpg"
       ],
       "version": "1.0.0",
-      "size": "2.4 MB",
+      "size": "2.5 MB",
       "releaseDate": "2027-01-02",
-      "whatsNew": "Fixed Hangover 11.16 ARM64 runtime pack URL + .tar/.tar.gz extraction, monochrome White/Grey/Black Material 3 theme, backend selector, fullscreen Display + debug log overlay, and button/chip contrast.",
+      "whatsNew": "Deep runtime & pack fixes: switched Hangover 11.16 runtime pack to Debian 12 Bookworm (.deb data.tar.xz + dxvk.tar.gz), added full .deb ArArchive + nested package extraction, ELF PT_INTERP runtime diagnostics, fixed 0-byte INSTALLED snapshot bug, smart ZIP main-.exe ranking, and instant Cancel/Pause socket abort.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -76,8 +76,8 @@
           "label": "Android APK",
           "filename": "WinOnA-v1.0.0-arm64.apk",
           "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WinOnA-v1.0.0-arm64.apk",
-          "size": "2.4 MB",
-          "sha256": "487ca78149aff8aa033f860f11eade63f60acf140f76a54c078399052494b507",
+          "size": "2.5 MB",
+          "sha256": "3e4ee8e932cc7b3b6d32df9d7c43942bf6a9eb7471bcdc9aec70dfe5d59e9d0f",
           "assetName": null,
           "releaseTag": null
         }
