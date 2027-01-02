@@ -44,19 +44,19 @@
         "Non-Root",
         "Android 12",
         "Thin APK",
-        "Gold UI"
+        "Monochrome UI"
       ],
       "featured": true,
       "featuredOrder": 8,
-      "icon": "assets/apps/winona/icon.jpg",
-      "banner": "assets/apps/winona/banner.jpg",
+      "icon": "assets/apps/winona/icon-bw.jpg",
+      "banner": "assets/apps/winona/banner-bw.jpg",
       "screenshots": [
-        "assets/apps/winona/shot-1.jpg"
+        "assets/apps/winona/banner-bw.jpg"
       ],
       "version": "1.0.0",
       "size": "2.4 MB",
       "releaseDate": "2027-01-02",
-      "whatsNew": "Updated WinOnA app icon to minimalist White, Grey & Black design.",
+      "whatsNew": "Updated WinOnA app icon and banner to minimalist White, Grey & Black design.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
