@@ -24,6 +24,66 @@
   ],
   "apps": [
     {
+      "id": "winona",
+      "name": "WinOnA — Windows on Android",
+      "tagline": "Run lightweight Windows desktop apps on Android without root — ultra-thin 2.5 MB APK.",
+      "description": "WinOnA (Windows on Android) is a free, ad-free, open-source Android app (Kotlin + Jetpack Compose Material 3, Android 12+ / arm64-v8a) designed to run lightweight Windows desktop programs on Android without root and without bundling copyrighted Microsoft files or huge runtimes inside the APK.\n\nThin APK & Legal Architecture:\n• Ultra-thin 2.5 MB signed APK containing only the Obsidian & Champagne Gold UI, device compatibility checker (ARM64 ABI, Android 12+, 4 KB vs 16 KB memory page size warning, free storage), PE binary inspector, foreground Range downloader, archive extractor, interactive display canvas, and modular WindowsRuntimeEngine interface.\n• No proprietary Windows files included: users fetch open-source Wine ARM64 / Box64 / Mono / Gecko runtimes directly from upstream links or download their own licensed Windows 11 Arm64 ISO from Microsoft's official download page and import it locally.\n\nKey Capabilities:\n• First-Launch Compatibility Check + Required Resources screen with visible, clickable, selectable URLs (Copy Link, Open in Browser, Download Here with Pause/Resume/Cancel, Import File).\n• Resumable Foreground Service downloader with SHA-256 verification and confirmation warnings for unverified manual imports.\n• PE Header Binary Inspector detects ARM64 Native vs x86/x64 translation needs before launch.\n• App Library & Runner Display Canvas: configure resolution, FPS limit, virtual C: drive, GPU DXVK vs Software renderer, Touch-Cursor / Direct Touch mode, pinch-to-zoom, physical mouse/keyboard, and modifier toolbar (Esc, Ctrl, Alt, Shift, Tab, Win).\n• Storage & Resources manager + built-in Debug Log Viewer with Copy Logs and Export Debug Log.",
+      "developer": "M NETWORKS GLOBAL-M APP PRODUCTIONS",
+      "category": "Tools",
+      "status": "live",
+      "statusNote": "",
+      "keepInUpcoming": false,
+      "launched": false,
+      "launchNote": "",
+      "tags": [
+        "Windows",
+        "WinOnA",
+        "Wine",
+        "ARM64",
+        "Box64",
+        "Non-Root",
+        "Android 12",
+        "Thin APK",
+        "Gold UI"
+      ],
+      "featured": true,
+      "featuredOrder": 8,
+      "icon": "assets/apps/winona/icon.jpg",
+      "banner": "assets/apps/winona/banner.jpg",
+      "screenshots": [
+        "assets/apps/winona/shot-1.jpg"
+      ],
+      "version": "1.0.0",
+      "size": "2.5 MB",
+      "releaseDate": "2027-01-02",
+      "whatsNew": "Initial v1.0.0 release of WinOnA — Windows on Android with minimalist Obsidian & Champagne Gold UI.",
+      "releaseTag": null,
+      "downloads": 0,
+      "features": [
+        "2.5 MB thin arm64-v8a APK — zero proprietary Windows or large runtime files bundled",
+        "Device Compatibility Check: ARM64 ABI, Android 12+, 4 KB vs 16 KB memory page check, and free space",
+        "Modular WindowsRuntimeEngine supporting Wine ARM64/Box64 and BYO licensed Windows 11 Arm64 ISO",
+        "Resumable Foreground Service downloader (Range resume, SHA-256 verification, Import File picker)",
+        "PE architecture detector (.exe / .msi / portable .zip) + configurable App Library & Display Canvas",
+        "Storage breakdown & built-in Debug Log Viewer (Copy Logs + Export Debug Log)"
+      ],
+      "requirements": "Android 12+ (minSdk 31, targetSdk 35), arm64-v8a device, 2–8 GB free storage for runtime pack / BYO ISO",
+      "license": "Free • Open Source",
+      "sourceUrl": "",
+      "platforms": [
+        {
+          "type": "android",
+          "label": "Android APK",
+          "filename": "WinOnA-v1.0.0-arm64.apk",
+          "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WinOnA-v1.0.0-arm64.apk",
+          "size": "2.5 MB",
+          "sha256": "40e71cddd4c930e64ca536ae095e896eb1e7a97351dd19054e0e9f1e2bdddc7b",
+          "assetName": null,
+          "releaseTag": null
+        }
+      ]
+    },
+    {
       "id": "m-desk-linux",
       "name": "M-Desk Linux",
       "tagline": "Run real ARM64 desktop Linux (Xfce, LXQt, KDE) on Android without root — ultra-thin 1.7 MB APK.",
