@@ -29,7 +29,7 @@
       "tagline": "Run lightweight Windows desktop apps on Android without root — ultra-thin 2.5 MB APK.",
       "description": "WinOnA (Windows on Android) is a free, ad-free, open-source Android app (Kotlin + Jetpack Compose Material 3, Android 12+ / arm64-v8a) designed to run lightweight Windows desktop programs on Android without root and without bundling copyrighted Microsoft files or huge runtimes inside the APK.\n\nThin APK & Legal Architecture:\n• Ultra-thin 2.5 MB signed APK containing only the Obsidian & Champagne Gold UI, device compatibility checker (ARM64 ABI, Android 12+, 4 KB vs 16 KB memory page size warning, free storage), PE binary inspector, foreground Range downloader, archive extractor, interactive display canvas, and modular WindowsRuntimeEngine interface.\n• No proprietary Windows files included: users fetch open-source Wine ARM64 / Box64 / Mono / Gecko runtimes directly from upstream links or download their own licensed Windows 11 Arm64 ISO from Microsoft's official download page and import it locally.\n\nKey Capabilities:\n• First-Launch Compatibility Check + Required Resources screen with visible, clickable, selectable URLs (Copy Link, Open in Browser, Download Here with Pause/Resume/Cancel, Import File).\n• Resumable Foreground Service downloader with SHA-256 verification and confirmation warnings for unverified manual imports.\n• PE Header Binary Inspector detects ARM64 Native vs x86/x64 translation needs before launch.\n• App Library & Runner Display Canvas: configure resolution, FPS limit, virtual C: drive, GPU DXVK vs Software renderer, Touch-Cursor / Direct Touch mode, pinch-to-zoom, physical mouse/keyboard, and modifier toolbar (Esc, Ctrl, Alt, Shift, Tab, Win).\n• Storage & Resources manager + built-in Debug Log Viewer with Copy Logs and Export Debug Log.",
       "developer": "M NETWORKS GLOBAL-M APP PRODUCTIONS",
-      "category": "Tools",
+      "category": "Apps",
       "status": "live",
       "statusNote": "",
       "keepInUpcoming": false,
@@ -56,7 +56,7 @@
       "version": "1.0.0",
       "size": "2.4 MB",
       "releaseDate": "2027-01-02",
-      "whatsNew": "Updated WinOnA app icon and banner to minimalist White, Grey & Black design.",
+      "whatsNew": "Fixed Hangover 11.16 ARM64 runtime pack URL + .tar/.tar.gz extraction, monochrome White/Grey/Black Material 3 theme, backend selector, fullscreen Display + debug log overlay, and button/chip contrast.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -77,7 +77,7 @@
           "filename": "WinOnA-v1.0.0-arm64.apk",
           "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/WinOnA-v1.0.0-arm64.apk",
           "size": "2.4 MB",
-          "sha256": "4d6238090585cefa6815377b9081e06117294163d40e3443cabddd5b7bef40cc",
+          "sha256": "487ca78149aff8aa033f860f11eade63f60acf140f76a54c078399052494b507",
           "assetName": null,
           "releaseTag": null
         }
