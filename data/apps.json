@@ -89,7 +89,7 @@
       "tagline": "Run real ARM64 desktop Linux (Xfce, LXQt, KDE) on Android without root — ultra-thin 1.7 MB APK.",
       "description": "M-Desk Linux is a lightweight, free, ad-free, open-source Android app built with Kotlin + Jetpack Compose (Material 3) that runs a real ARM64 Linux desktop environment on Android without root via PRoot.\n\nThin APK Packaging (Zero Bloat):\n• Tiny 1.7 MB signed arm64-v8a APK containing only the Material 3 UI, resumable foreground downloader, safe tar.gz/tar.xz extractor, embedded RFB/VNC viewer + interactive terminal, and compiled ARM64 PRoot binaries.\n• No rootfs or ISO is bundled inside the APK — official upstream mirror URLs (Arch Linux ARM AArch64 direct download + fallback mirror, Alpine Linux AArch64 mini rootfs webpage + import, plus custom regional mirror URLs) are shown clearly in the app so you can copy, open in browser, download in-app with Pause/Resume/Cancel, or import a downloaded archive.\n\nKey Safety & Desktop Features:\n• First-Launch Required Resources Gate & Device Compatibility Check (arm64-v8a ABI, Android OS 8.0+, free storage vs. 4 GB recommended).\n• SHA-256 verification and explicit confirmation warning before extracting unverified manual imports, plus TarSlip path-traversal protection.\n• First-boot setup scripts configure DNS (/etc/resolv.conf), initialize pacman-key/apk, and let you install Xfce 4 (default), LXQt, or KDE Plasma with editable commands.\n• Embedded VNC display with Touch-as-Mouse / Direct Touch toggle, pinch-to-zoom, hardware keyboard/mouse, and collapsible shortcut bar (Esc, Ctrl, Alt, Tab, Arrows, Keyboard).\n• Storage & Resources settings with exact disk usage, Clear Temporary Files, Verify Environment, Export Backup (.tar.gz), and Delete Environment confirmation.",
       "developer": "M NETWORKS GLOBAL-M APP PRODUCTIONS",
-      "category": "Tools",
+      "category": "Apps",
       "status": "live",
       "statusNote": "",
       "keepInUpcoming": false,
@@ -117,7 +117,7 @@
       "version": "1.0.0",
       "size": "1.7 MB",
       "releaseDate": "2027-01-02",
-      "whatsNew": "Initial v1.0.0 release of M-Desk Linux — thin 1.7 MB non-root ARM64 Linux desktop runner for Android.",
+      "whatsNew": "Fixed Desktop VNC ECONNREFUSED overlay, added fullscreen viewer & Start Desktop button, fixed dark chip/button contrast, enabled PROOT_NO_SECCOMP + Arch pacman DisableSandbox & DNS symlink fixes.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -129,7 +129,7 @@
         "Storage & Resources manager: disk usage, Verify Environment, Export Backup, and Delete confirmation"
       ],
       "requirements": "Android 8.0+ (API 26–35), arm64-v8a device, 4 GB free internal storage recommended",
-      "license": "Free • Open Source",
+      "license": "Free",
       "sourceUrl": "",
       "platforms": [
         {
@@ -138,7 +138,7 @@
           "filename": "M-Desk-Linux-v1.0.0-arm64.apk",
           "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/M-Desk-Linux-v1.0.0-arm64.apk",
           "size": "1.7 MB",
-          "sha256": "c8bb4be3c0a80575eb9eaba7ed130b4a2e1062f97d24f450644cd88cb5b4dd21",
+          "sha256": "047f0670754c3bfe027be244f0ed048ea6218ebf3b15d35af3a12ab5fa80ab39",
           "assetName": null,
           "releaseTag": null
         }
