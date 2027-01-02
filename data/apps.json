@@ -117,7 +117,7 @@
       "version": "1.0.0",
       "size": "1.7 MB",
       "releaseDate": "2027-01-02",
-      "whatsNew": "Fixed Desktop VNC ECONNREFUSED overlay, added fullscreen viewer & Start Desktop button, fixed dark chip/button contrast, enabled PROOT_NO_SECCOMP + Arch pacman DisableSandbox & DNS symlink fixes.",
+      "whatsNew": "Deep runtime & archive fixes: lexical symlink/hardlink RootfsExtractor (fixes Arch/Alpine bin->usr/bin extraction & /bin/busybox symlinks), direct Xvnc startup + dbus-uuidgen /etc/machine-id fix, FIFO VNC input queue + EOF race guard, mirror URL sidecar resume protection, and safe Files.walkFileTree backup export.",
       "releaseTag": null,
       "downloads": 0,
       "features": [
@@ -138,7 +138,7 @@
           "filename": "M-Desk-Linux-v1.0.0-arm64.apk",
           "url": "https://mustfaarish39-creator.github.io/mbuilderappstore/downloads/M-Desk-Linux-v1.0.0-arm64.apk",
           "size": "1.7 MB",
-          "sha256": "047f0670754c3bfe027be244f0ed048ea6218ebf3b15d35af3a12ab5fa80ab39",
+          "sha256": "acd37174d563a929482d48d34dad9731e8f434db795544baa260971de91df9ad",
           "assetName": null,
           "releaseTag": null
         }

@@ -10,10 +10,10 @@
       "required": true,
       "backendId": "wine-arm64",
       "type": "direct",
-      "downloadUrl": "https://github.com/AndreRH/hangover/releases/download/hangover-11.16/hangover_11.16_ubuntu2404_noble_arm64.tar",
+      "downloadUrl": "https://github.com/AndreRH/hangover/releases/download/hangover-11.16/hangover_11.16_debian12_bookworm_arm64.tar",
       "infoUrl": "https://github.com/AndreRH/hangover/releases/tag/hangover-11.16",
-      "fileName": "hangover_11.16_ubuntu2404_noble_arm64.tar",
-      "approxSizeBytes": 307138560,
+      "fileName": "hangover_11.16_debian12_bookworm_arm64.tar",
+      "approxSizeBytes": 293027840,
       "requiredFreeBytes": 2147483648,
       "sha256": "",
       "licenseNote": "Open-source LGPL/MIT runtime fetched directly from official upstream GitHub Releases. Not bundled inside this APK."
